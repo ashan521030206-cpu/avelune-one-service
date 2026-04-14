@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "orderNo": "AV-2401",
+    "customerName": "Olivia Carter",
+    "email": "olivia@example.com",
+    "country": "United States",
+    "address": "21 King St, New York",
+    "items": [
+      {
+        "productId": 1,
+        "title": "Velvet Cloud Body Wash",
+        "variantLabel": "Size: 250ml / Color: Sand",
+        "sku": "AVL-BEA-001-250ML-SAND",
+        "price": 28,
+        "quantity": 1
+      }
+    ],
+    "subtotal": 28,
+    "shippingFee": 0,
+    "totalAmount": 28,
+    "paymentStatus": "已支付",
+    "fulfillmentStatus": "待发货",
+    "paymentProvider": "demo",
+    "paymentSessionId": "",
+    "paymentIntentId": "",
+    "createdAt": "2026-04-09 10:24",
+    "addressLine1": "21 King St, New York",
+    "addressLine2": "",
+    "city": "",
+    "state": "",
+    "zipCode": "",
+    "notes": "",
+    "firstName": "Olivia",
+    "lastName": "Carter",
+    "phone": "",
+    "taxAmount": 0,
+    "marketCode": "gb",
+    "languageCode": "en",
+    "currency": "GBP"
+  }
+]

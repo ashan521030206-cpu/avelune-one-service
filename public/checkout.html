@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout · Avelune & Co.</title>
+<style>
+:root{--bg:#f6f2eb;--card:#fffdf9;--line:#e8dfd4;--text:#1f1a16;--muted:#70675d;--dark:#181410;--soft-2:#faf6f0;--shadow:0 10px 26px rgba(41,31,20,.06);--radius:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#faf7f2 0%, var(--bg) 100%);color:var(--text);line-height:1.5}
+button,input,select,textarea{font:inherit}
+a{text-decoration:none;color:inherit}
+.container{width:min(1200px,92%);margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{min-height:48px;padding:0 18px;border:none;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s ease}
+.btn-dark{background:var(--dark);color:#fff}
+.topbar{background:#171310;color:#fff;text-align:center;padding:12px 14px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.header{padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;display:block}.brand-logo{width:42px;height:42px;display:block}
+.brand-meta small{display:block;font-size:10px;letter-spacing:2px;color:#8d8276;text-transform:uppercase;margin-bottom:3px}
+.brand-meta strong{display:block;font-size:27px;letter-spacing:-.5px}
+.layout{display:grid;grid-template-columns:1.04fr .96fr;gap:20px;padding:8px 0 40px}
+.panel{padding:24px}
+h1{font-size:38px;letter-spacing:-.8px;margin-bottom:10px}
+.lead{color:var(--muted);font-size:14px;margin-bottom:16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#645b52}
+input,select,textarea{width:100%;height:46px;border:1px solid var(--line);border-radius:14px;background:var(--soft-2);padding:0 14px}
+textarea{height:88px;padding-top:12px;resize:vertical}
+.summary-list{display:grid;gap:12px;margin-top:16px}
+.summary-item{display:flex;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.summary-thumb{width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,#efe6d9,#fff,#e8dfd3);overflow:hidden;flex:0 0 auto}
+.summary-thumb img{width:100%;height:100%;object-fit:contain;background:#f7f3ed;padding:4px}
+.summary-meta{font-size:13px;color:var(--muted);margin-top:4px}
+.totals{display:grid;gap:10px;margin-top:16px}
+.total-line{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+.total-main{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700;padding-top:14px;border-top:1px solid var(--line)}
+.policy-box{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--soft-2);font-size:13px;color:#5f564d;line-height:1.7;margin-top:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.checkbox{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:13px;color:#5f564d}
+.checkbox input{width:18px;height:18px;flex:0 0 auto;margin-top:4px}
+.checkbox span{line-height:1.8}
+.policy-links{display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle}
+.policy-link{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:#4f473f}
+.tag{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:#6d6358;margin-bottom:16px}
+.select-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .header{padding:14px 0}
+  .select-row{width:100%}
+  .select-row select{flex:1 1 0;min-width:0}
+}
+@media (max-width:560px){
+  .panel{padding:18px}
+  h1{font-size:32px}
+  .summary-item{align-items:flex-start;padding:12px}
+  .summary-thumb{width:54px;height:54px}
+  .actions{flex-direction:column}
+  .actions .btn{width:100%}
+  .checkbox span{display:block}
+}
+
+#languageSelect{display:none!important}
+</style>
+</head>
+<body>
+<div class="topbar" id="checkoutTopbar">Secure checkout · Review your order before payment</div>
+<div class="container header">
+  <div class="brand">
+    <img class="brand-mark brand-logo" src="/logo.svg" alt="Avelune logo">
+    <div class="brand-meta">
+      <small id="checkoutKicker">Checkout</small>
+      <strong>Avelune & Co.</strong>
+    </div>
+  </div>
+  <div class="select-row">
+    <select id="marketSelect" onchange="handleMarketChange(this.value)" style="min-width:180px;height:42px;border-radius:999px;border:1px solid var(--line);padding:0 14px;background:#fff"></select>
+    <select id="languageSelect" onchange="handleLanguageChange(this.value)" style="min-width:120px;height:42px;border-radius:999px;border:1px solid var(--line);padding:0 14px;background:#fff"></select><span style="display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;border:1px solid #e8dfd4;background:#fff;color:#6f655c;font-size:13px">EN</span>
+  </div>
+</div>
+
+<main class="container layout">
+  <section class="card panel">
+    <div class="tag" id="checkoutTag">Review your items before checkout</div>
+    <h1 id="checkoutTitle">Checkout</h1>
+    <div class="lead" id="checkoutLead">Enter your shipping details and continue when everything looks right.</div>
+
+    <div class="form-grid">
+      <div><label id="firstNameLabel">First name</label><input id="firstName"></div>
+      <div><label id="lastNameLabel">Last name</label><input id="lastName"></div>
+      <div><label id="emailLabel">Email</label><input id="customerEmail"></div>
+      <div><label id="phoneLabel">Phone (optional)</label><input id="customerPhone"></div>
+      <div><label id="companyLabel">Company (optional)</label><input id="companyName"></div>
+      <div><label id="countryLabel">Country</label><input id="customerCountryDisplay" disabled></div>
+      <div><label id="regionLabel">State / Region</label><div id="regionFieldWrap"></div></div>
+      <div><label id="cityLabel">City</label><input id="customerCity"></div>
+      <div><label id="postalLabel">ZIP / Postal code</label><input id="customerZip"></div>
+    </div>
+
+    <div style="margin-top:14px"><label id="address1Label">Address line 1</label><input id="addressLine1"></div>
+    <div style="margin-top:14px"><label id="address2Label">Address line 2 / Apartment / Suite</label><input id="addressLine2"></div>
+    <div style="margin-top:14px"><label id="notesLabel">Order notes</label><textarea id="orderNotes"></textarea></div>
+
+    <label class="checkbox">
+      <input type="checkbox" id="agreeBox">
+      <span id="agreeText"></span>
+    </label>
+
+    <div class="actions">
+      <button class="btn btn-dark" id="continuePaymentBtn" onclick="continueToPayment()">Continue to payment</button>
+      <a class="btn" id="backToStoreBtn" style="border:1px solid var(--line);background:#fff" href="/">Back to store</a>
+    </div>
+  </section>
+
+  <aside class="card panel">
+    <h2 style="font-size:26px;letter-spacing:-.5px" id="orderSummaryHeading">Order Summary</h2>
+    <div class="summary-list" id="summaryList"></div>
+
+    <div class="totals">
+      <div class="total-line"><span id="subtotalLabel">Subtotal</span><strong id="subtotal">$0.00</strong></div>
+      <div class="total-line"><span id="shippingLabel">Shipping</span><strong id="shipping">$0.00</strong></div>
+      <div class="total-line"><span id="taxLabel">Estimated tax</span><strong id="tax">$0.00</strong></div>
+      <div class="total-main"><span id="totalLabel">Total</span><strong id="total">$0.00</strong></div>
+    </div>
+
+    <div class="policy-box">
+      <div><strong id="refundPolicyTitle">Refund Policy</strong></div>
+      <div style="margin-top:6px" id="refundText">Returns accepted within 7 days for eligible orders.</div>
+      <div style="margin-top:12px"><strong id="privacyPolicyTitle">Privacy Policy</strong></div>
+      <div style="margin-top:6px" id="privacyText">We only collect the information needed to process and support your order.</div>
+    </div>
+    <div class="policy-box" id="deliveryBox" style="display:none">
+      <div><strong id="shippingNoteTitle">Shipping note</strong></div>
+      <div style="margin-top:6px" id="deliveryText"></div>
+    </div>
+  </aside>
+</main>
+
+<script src="/market-config.js"></script>
+<script>
+let cart = JSON.parse(localStorage.getItem('avelune_cart') || '[]');
+let settings = {};
+function money(n){ return moneyByMarket(n); }
+function getFreeShippingThreshold(){ return Number(settings.freeShippingThreshold || 45); }
+function getFlatShippingRate(){ return Number(settings.flatShippingRate || 8); }
+function calcShipping(subtotal){ return subtotal >= getFreeShippingThreshold() || subtotal === 0 ? 0 : getFlatShippingRate(); }
+function regionInputValue(){
+  const selectEl = document.getElementById('customerRegionSelect');
+  const inputEl = document.getElementById('customerRegionInput');
+  return selectEl ? selectEl.value : (inputEl ? inputEl.value : '');
+}
+function renderSummary(){
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const shipping = calcShipping(subtotal);
+  const tax = 0;
+  document.getElementById('summaryList').innerHTML = cart.length ? cart.map(item => `
+    <div class="summary-item">
+      <div style="display:flex;gap:12px">
+        <div class="summary-thumb">${item.image ? `<img src="${item.image}">` : ''}</div>
+        <div>
+          <div style="font-weight:700">${item.title}</div>
+          ${item.variantLabel ? `<div class="summary-meta">${item.variantLabel}</div>` : ''}
+          <div class="summary-meta">SKU: ${item.sku || '—'} · Qty ${item.qty}</div>
+        </div>
+      </div>
+      <div style="font-weight:700">${money(item.price * item.qty)}</div>
+    </div>
+  `).join('') : `<div style="color:#70675d">${t('emptyCart')}</div>`;
+  document.getElementById('subtotal').textContent = money(subtotal);
+  document.getElementById('shipping').textContent = shipping ? money(shipping) : (getCurrentLanguage()==='de' ? 'Kostenlos' : getCurrentLanguage()==='fr' ? 'Offerte' : 'Free');
+  const shippingOfferText = document.getElementById('shippingOfferText');
+  if (shippingOfferText) shippingOfferText.textContent = `Free shipping on orders of ${money(getFreeShippingThreshold())} or more. Orders under ${money(getFreeShippingThreshold())} are charged a flat ${money(getFlatShippingRate())} shipping fee.`;
+  document.getElementById('tax').textContent = money(tax);
+  document.getElementById('total').textContent = money(subtotal + shipping + tax);
+}
+async function loadSettings(){
+  settings = await fetch('/api/settings').then(r => r.json());
+  document.getElementById('refundText').textContent = settings.refundPolicyShort || 'Returns accepted within 7 days for eligible orders.';
+  document.getElementById('privacyText').textContent = settings.privacyPolicyShort || 'We only collect the information needed to process and support your order.';
+  const box = document.getElementById('deliveryBox');
+  const text = document.getElementById('deliveryText');
+  const market = getCurrentMarket();
+  if (settings.showDeliveryNote && (market.shippingNote || settings.deliveryNote)) {
+    box.style.display = 'block';
+    text.textContent = market.shippingNote || settings.deliveryNote || '';
+  } else {
+    box.style.display = 'none';
+  }
+}
+function setupSelectors(){
+  const marketSelect = document.getElementById('marketSelect');
+  marketSelect.innerHTML = MARKETS.filter(m => m.active !== false).map(m => `<option value="${m.code}">${m.name} · ${m.currency}</option>`).join('');
+  marketSelect.value = getCurrentMarket().code;
+  syncLanguageSelect();
+  applyMarketSchema();
+  translateCheckout();
+}
+function syncLanguageSelect(){
+  const market = getCurrentMarket();
+  const languageSelect = document.getElementById('languageSelect');
+  languageSelect.innerHTML = market.languages.map(l => `<option value="${l}">${l.toUpperCase()}</option>`).join('');
+  languageSelect.value = getCurrentLanguage();
+}
+function handleMarketChange(code){
+  setCurrentMarket(code);
+  syncLanguageSelect();
+  applyMarketSchema();
+  translateCheckout();
+  renderSummary();
+  loadSettings();
+}
+function handleLanguageChange(lang){
+  setCurrentLanguage(lang);
+  translateCheckout();
+  renderSummary();
+  loadSettings();
+}
+function applyMarketSchema(){
+  const market = getCurrentMarket();
+  document.getElementById('customerCountryDisplay').value = market.name;
+  document.getElementById('regionLabel').textContent = market.address.regionLabel || t('region');
+  document.getElementById('cityLabel').textContent = market.address.cityLabel || t('city');
+  document.getElementById('postalLabel').textContent = market.address.postalLabel || t('postalCode');
+  document.getElementById('companyLabel').textContent = market.address.companyLabel || t('companyOptional');
+  const wrap = document.getElementById('regionFieldWrap');
+  if ((market.address.regionType || 'text') === 'select' && Array.isArray(market.address.regionOptions)) {
+    wrap.innerHTML = `<select id="customerRegionSelect">${market.address.regionOptions.map(v => `<option>${v}</option>`).join('')}</select>`;
+  } else {
+    wrap.innerHTML = `<input id="customerRegionInput">`;
+  }
+}
+function translateCheckout(){
+  document.getElementById('checkoutTopbar').textContent = `${t('secureCheckout')} · ${t('reviewBeforeCheckout')}`;
+  document.getElementById('checkoutKicker').textContent = t('secureCheckoutShort');
+  document.getElementById('checkoutTag').textContent = t('reviewBeforeCheckout');
+  document.getElementById('checkoutTitle').textContent = t('checkoutTitle');
+  document.getElementById('checkoutLead').textContent = t('checkoutLead');
+  document.getElementById('firstNameLabel').textContent = t('firstName');
+  document.getElementById('lastNameLabel').textContent = t('lastName');
+  document.getElementById('emailLabel').textContent = t('email');
+  document.getElementById('phoneLabel').textContent = t('phoneOptional');
+  document.getElementById('countryLabel').textContent = t('country');
+  document.getElementById('address1Label').textContent = t('address1');
+  document.getElementById('address2Label').textContent = t('address2');
+  document.getElementById('notesLabel').textContent = t('orderNotes');
+  document.getElementById('agreeText').innerHTML = t('agreePolicies')
+    .replace('Refund Policy', `<a href="/refund-policy" target="_blank"><strong>${t('refundPolicy')}</strong></a>`)
+    .replace('Privacy Policy', `<a href="/privacy-policy" target="_blank"><strong>${t('privacyPolicy')}</strong></a>`)
+    .replace('Terms of Service', `<a href="/terms-of-service" target="_blank"><strong>${t('terms')}</strong></a>`);
+  document.getElementById('continuePaymentBtn').textContent = t('continuePayment');
+  document.getElementById('backToStoreBtn').textContent = t('backToStore');
+  document.getElementById('orderSummaryHeading').textContent = t('orderSummary');
+  document.getElementById('subtotalLabel').textContent = t('subtotal');
+  document.getElementById('shippingLabel').textContent = t('shipping');
+  document.getElementById('taxLabel').textContent = t('estimatedTax');
+  document.getElementById('totalLabel').textContent = t('total');
+  document.getElementById('refundPolicyTitle').textContent = t('refundPolicy');
+  document.getElementById('privacyPolicyTitle').textContent = t('privacyPolicy');
+  document.getElementById('shippingNoteTitle').textContent = t('shippingNoteTitle');
+}
+function validateCheckout(){
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('customerEmail').value.trim();
+  const city = document.getElementById('customerCity').value.trim();
+  const zip = document.getElementById('customerZip').value.trim();
+  const address1 = document.getElementById('addressLine1').value.trim();
+  const region = regionInputValue().trim();
+  if (!firstName || !lastName || !email || !city || !zip || !address1 || !region) {
+    alert(t('requiredFields'));
+    return false;
+  }
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
+    alert(t('validEmail'));
+    return false;
+  }
+  return true;
+}
+async function continueToPayment(){
+  if (!cart.length) return alert(t('emptyCartWarning'));
+  if (!validateCheckout()) return;
+  if (!document.getElementById('agreeBox').checked) return alert(t('agreeWarning'));
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const shippingFee = calcShipping(subtotal);
+  const payload = {
+    firstName: document.getElementById('firstName').value || 'Guest',
+    lastName: document.getElementById('lastName').value || '',
+    email: document.getElementById('customerEmail').value || '',
+    phone: document.getElementById('customerPhone').value || '',
+    company: document.getElementById('companyName').value || '',
+    country: getCurrentMarket().name,
+    marketCode: getCurrentMarket().code,
+    languageCode: getCurrentLanguage(),
+    currency: getCurrentMarket().currency,
+    state: regionInputValue(),
+    city: document.getElementById('customerCity').value || '',
+    zipCode: document.getElementById('customerZip').value || '',
+    addressLine1: document.getElementById('addressLine1').value || '',
+    addressLine2: document.getElementById('addressLine2').value || '',
+    notes: document.getElementById('orderNotes').value || '',
+    items: cart.map(item => ({ productId: item.productId, title: item.title, variantLabel: item.variantLabel, sku: item.sku, price: item.price, quantity: item.qty, image: item.image || '' })),
+    subtotal,
+    shippingFee,
+    taxAmount: 0,
+    paymentStatus: '已支付',
+    fulfillmentStatus: '待发货',
+    paymentProvider: 'demo'
+  };
+  const result = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(r => r.json());
+  localStorage.setItem('avelune_last_order', JSON.stringify(result));
+  localStorage.removeItem('avelune_cart');
+  window.location.href = '/checkout-success';
+}
+async function init(){
+  settings = await fetch('/api/settings').then(r => r.json());
+  window.DEFAULT_MARKET_CODE = settings.defaultMarketCode || 'us';
+  window.DEFAULT_LANGUAGE_CODE = settings.defaultLanguageCode || 'en';
+  await loadMarkets();
+  setupSelectors();
+  renderSummary();
+  loadSettings();
+}
+init();
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69dcdbb79ef2731c3237aa99/1jm3bkh9d';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>

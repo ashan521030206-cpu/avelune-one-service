@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us · Avelune & Co.</title>
+<style>
+:root{--bg:#f6f2eb;--card:#fffdf9;--line:#e8dfd4;--text:#1f1a16;--muted:#70675d;--dark:#181410;--shadow:0 10px 26px rgba(41,31,20,.06);--radius:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#faf7f2 0%, var(--bg) 100%);color:var(--text);line-height:1.6}
+.container{width:min(980px,92%);margin:0 auto;padding:22px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;display:block}.brand-logo{width:42px;height:42px;display:block}
+.brand-meta small{display:block;font-size:10px;letter-spacing:2px;color:#8d8276;text-transform:uppercase;margin-bottom:3px}
+.brand-meta strong{display:block;font-size:27px;letter-spacing:-.5px}
+.select-row{display:flex;gap:10px;flex-wrap:wrap}
+.select-row select{min-width:140px;height:42px;border-radius:999px;border:1px solid var(--line);padding:0 14px;background:#fff}
+.page{padding:24px}
+.back{display:inline-flex;margin-bottom:16px;text-decoration:none;color:#5f564d}
+h1{font-size:38px;letter-spacing:-.8px;margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:18px;line-height:1.7}
+.section{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;margin-top:14px}.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.method{padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}.method small{display:block;color:var(--muted);margin-top:6px}@media (max-width:760px){.methods{grid-template-columns:1fr}.select-row{width:100%}.select-row select{flex:1 1 0;min-width:0}}
+.section h2{font-size:18px;margin-bottom:8px}
+.section p,.section li{color:#534b43}
+ul{padding-left:20px}
+.badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:#6d6358;margin-bottom:14px}
+
+#languageSelect{display:none!important}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <img class="brand-mark brand-logo" src="/logo.svg" alt="Avelune logo">
+      <div class="brand-meta">
+        <small id="pageKicker">Policy</small>
+        <strong><a href="/">Avelune & Co.</a></strong>
+      </div>
+    </div>
+    <div class="select-row">
+      <select id="marketSelect" onchange="handleMarketChange(this.value)"></select>
+      <select id="languageSelect" onchange="handleLanguageChange(this.value)"></select><span style="display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;border:1px solid #e8dfd4;background:#fff;color:#6f655c;font-size:13px">EN</span>
+    </div>
+  </div>
+
+  <div class="card page">
+    <a class="back" href="/" id="backLink">← Back to store</a>
+    <div class="badge" id="badgeText">Store policy</div>
+    <h1 id="titleText">Contact Us</h1>
+    <p class="lead" id="leadText">Use this page for order support, shipping questions, returns, address issues, or general store enquiries.</p>
+    <div id="supportMethods" class="methods"></div><div id="sections"></div>
+  </div>
+</div>
+
+<script src="/market-config.js"></script>
+<script>
+const PAGE_KEY = "contact";
+const PAGE_TEXT = {"en": {"kicker": "Support", "back": "← Back to store", "badge": "Customer support", "title": "Contact Us", "lead": "Use this page for order support, shipping questions, returns, address issues, or general store enquiries in {market}.", "sections": [{"h": "Support email", "p": "For customer support, order questions, address corrections, or return discussions, contact us by email or WhatsApp. You can also follow the brand on Instagram or TikTok."}, {"h": "When to contact us", "list": ["Order status or tracking questions.", "Delivery issues, incorrect addresses, or failed delivery attempts.", "Damaged, missing, or incorrect items.", "General questions about products, policies, or order support."]}, {"h": "Response timing", "p": "We usually respond within 24–48 business hours, although busy periods or public holidays can extend response times."}, {"h": "What to include", "list": ["Your order number, if available.", "A short description of the issue.", "Photos or clear details if the issue relates to damage, incorrect goods, or packaging."]}, {"h": "Shipping note", "p": "{shippingNote}"}]}, "de": {"kicker": "Support", "back": "← Zurück zum Shop", "badge": "Kundensupport", "title": "Kontakt", "lead": "Nutzen Sie diese Seite für Bestellhilfe, Versandfragen, Rückgaben, Adressprobleme oder allgemeine Shop-Anfragen in {market}.", "sections": [{"h": "Support-E-Mail", "p": "Für Kundensupport, Bestellfragen, Adresskorrekturen oder Rückgaben kontaktieren Sie uns per E-Mail oder WhatsApp. Zusätzlich können Sie der Marke auf Instagram oder TikTok folgen."}, {"h": "Wann Sie uns kontaktieren sollten", "list": ["Fragen zum Bestellstatus oder Tracking.", "Lieferprobleme, falsche Adressen oder fehlgeschlagene Zustellversuche.", "Beschädigte, fehlende oder falsche Artikel.", "Allgemeine Fragen zu Produkten, Richtlinien oder Bestellsupport."]}, {"h": "Antwortzeit", "p": "Wir antworten in der Regel innerhalb von 24–48 Geschäftsstunden. In Stoßzeiten oder an Feiertagen kann es länger dauern."}, {"h": "Was Sie mitschicken sollten", "list": ["Ihre Bestellnummer, falls verfügbar.", "Eine kurze Beschreibung des Problems.", "Fotos oder klare Angaben, wenn es um Schäden, falsche Ware oder Verpackungsprobleme geht."]}, {"h": "Versandhinweis", "p": "{shippingNote}"}]}, "fr": {"kicker": "Support", "back": "← Retour à la boutique", "badge": "Support client", "title": "Contactez-nous", "lead": "Utilisez cette page pour toute question sur une commande, la livraison, les retours, l’adresse ou le fonctionnement de la boutique dans {market}.", "sections": [{"h": "E-mail de support", "p": "Pour toute question liée au support, à une commande, à une correction d’adresse ou à un retour, contactez-nous par e-mail ou via WhatsApp. Vous pouvez aussi suivre la marque sur Instagram ou TikTok."}, {"h": "Quand nous contacter", "list": ["Questions sur l’état de commande ou le suivi.", "Problèmes de livraison, erreur d’adresse ou tentative de livraison échouée.", "Articles endommagés, manquants ou incorrects.", "Questions générales sur les produits, les politiques ou l’assistance après commande."]}, {"h": "Délai de réponse", "p": "Nous répondons généralement sous 24 à 48 heures ouvrées, mais les périodes chargées ou jours fériés peuvent rallonger ce délai."}, {"h": "Informations utiles à fournir", "list": ["Votre numéro de commande si vous l’avez.", "Une courte description du problème.", "Des photos ou détails clairs en cas de dommage, d’article incorrect ou de problème d’emballage."]}, {"h": "Note d’expédition", "p": "{shippingNote}"}]}};
+
+function setupSelectors(){
+  const marketSelect = document.getElementById('marketSelect');
+  marketSelect.innerHTML = MARKETS.filter(m => m.active !== false).map(m => `<option value="${m.code}">${m.name} · ${m.currency}</option>`).join('');
+  marketSelect.value = getCurrentMarket().code;
+  syncLanguageSelect();
+}
+function syncLanguageSelect(){
+  const market = getCurrentMarket();
+  const languageSelect = document.getElementById('languageSelect');
+  languageSelect.innerHTML = market.languages.map(l => `<option value="${l}">${l.toUpperCase()}</option>`).join('');
+  languageSelect.value = getCurrentLanguage();
+}
+function handleMarketChange(code){
+  setCurrentMarket(code);
+  syncLanguageSelect();
+  renderPage();
+}
+function handleLanguageChange(lang){
+  setCurrentLanguage(lang);
+  renderPage();
+}
+function pageText(){
+  const lang = getCurrentLanguage();
+  return PAGE_TEXT[lang] || PAGE_TEXT.en;
+}
+async function renderPage(){
+  const settings = await fetch('/api/settings').then(r => r.json());
+  const market = getCurrentMarket();
+  setupSelectors();
+  const txt = pageText();
+  document.title = `${txt.title} · Avelune & Co.`;
+  document.getElementById('pageKicker').textContent = txt.kicker || t('policy');
+  document.getElementById('backLink').textContent = txt.back;
+  document.getElementById('badgeText').textContent = txt.badge;
+  document.getElementById('titleText').textContent = txt.title;
+  document.getElementById('leadText').textContent = txt.lead.replace('{market}', market.name).replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '');
+  document.getElementById('supportMethods').innerHTML = `
+  <a class="method" href="mailto:${settings.supportEmail || 'support@avelune.co'}"><strong>${settings.supportEmail || 'support@avelune.co'}</strong><small>Email support</small></a>
+  <a class="method" href="${settings.whatsappUrl || '#'}" target="_blank" rel="noopener"><strong>${settings.whatsappLabel || 'WhatsApp support'}</strong><small>${settings.supportResponseTime || 'We usually respond within 24–48 business hours.'}</small></a>
+  <a class="method" href="${settings.instagramUrl || '#'}" target="_blank" rel="noopener"><strong>${settings.instagram || '@avelune.co'}</strong><small>Instagram</small></a>
+  <a class="method" href="${settings.tiktokUrl || '#'}" target="_blank" rel="noopener"><strong>${settings.tiktokLabel || '@avelune.co'}</strong><small>TikTok</small></a>
+`;
+  document.getElementById('sections').innerHTML = txt.sections.map(section => `
+    <div class="section">
+      <h2>${section.h}</h2>
+      ${section.p ? `<p>${section.p.replace('{supportEmail}', settings.supportEmail || 'support@avelune.co').replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '').replace('{market}', market.name)}</p>` : ''}
+      ${section.list ? `<ul>${section.list.map(item => `<li>${item.replace('{supportEmail}', settings.supportEmail || 'support@avelune.co').replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '').replace('{market}', market.name)}</li>`).join('')}</ul>` : ''}
+    </div>
+  `).join('');
+}
+(async function init(){
+  const settings = await fetch('/api/settings').then(r => r.json());
+  window.DEFAULT_MARKET_CODE = settings.defaultMarketCode || 'us';
+  window.DEFAULT_LANGUAGE_CODE = settings.defaultLanguageCode || 'en';
+  await loadMarkets();
+  renderPage();
+})();
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69dcdbb79ef2731c3237aa99/1jm3bkh9d';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>

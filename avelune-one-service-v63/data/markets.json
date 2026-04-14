@@ -1,0 +1,179 @@
+[
+  {
+    "code": "us",
+    "country": "United States",
+    "name": "United States",
+    "currency": "USD",
+    "symbol": "$",
+    "rate": 1.0,
+    "languages": [
+      "en"
+    ],
+    "defaultLanguage": "en",
+    "active": true,
+    "address": {
+      "cityLabel": "City",
+      "regionLabel": "State",
+      "postalLabel": "ZIP code",
+      "companyLabel": "Company (optional)",
+      "regionType": "select",
+      "regionOptions": [
+        "Alabama",
+        "Alaska",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "Florida",
+        "Georgia",
+        "Hawaii",
+        "Idaho",
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Montana",
+        "Nebraska",
+        "Nevada",
+        "New Hampshire",
+        "New Jersey",
+        "New Mexico",
+        "New York",
+        "North Carolina",
+        "North Dakota",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Rhode Island",
+        "South Carolina",
+        "South Dakota",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Vermont",
+        "Virginia",
+        "Washington",
+        "West Virginia",
+        "Wisconsin",
+        "Wyoming"
+      ]
+    },
+    "shippingNote": "Transit usually takes 20–35 business days depending on destination, customs clearance, and local carrier conditions."
+  },
+  {
+    "code": "gb",
+    "country": "United Kingdom",
+    "name": "United Kingdom",
+    "currency": "GBP",
+    "symbol": "£",
+    "rate": 0.79,
+    "languages": [
+      "en"
+    ],
+    "defaultLanguage": "en",
+    "active": true,
+    "address": {
+      "cityLabel": "City / Town",
+      "regionLabel": "Region",
+      "postalLabel": "Postcode",
+      "companyLabel": "Company (optional)",
+      "regionType": "select",
+      "regionOptions": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ]
+    },
+    "shippingNote": "Transit usually takes 20–35 business days depending on destination, customs clearance, and local carrier conditions."
+  },
+  {
+    "code": "de",
+    "country": "Germany",
+    "name": "Germany",
+    "currency": "EUR",
+    "symbol": "€",
+    "rate": 0.92,
+    "languages": [
+      "de",
+      "en"
+    ],
+    "defaultLanguage": "de",
+    "active": true,
+    "address": {
+      "cityLabel": "Stadt",
+      "regionLabel": "Bundesland",
+      "postalLabel": "Postleitzahl",
+      "companyLabel": "Firma (optional)",
+      "regionType": "select",
+      "regionOptions": [
+        "Baden-Württemberg",
+        "Bavaria",
+        "Berlin",
+        "Brandenburg",
+        "Bremen",
+        "Hamburg",
+        "Hesse",
+        "Lower Saxony",
+        "Mecklenburg-Vorpommern",
+        "North Rhine-Westphalia",
+        "Rhineland-Palatinate",
+        "Saarland",
+        "Saxony",
+        "Saxony-Anhalt",
+        "Schleswig-Holstein",
+        "Thuringia"
+      ]
+    },
+    "shippingNote": "Die Lieferzeit beträgt in der Regel 20–35 Geschäftstage, abhängig von Zielort, Zollabfertigung und lokalem Zusteller."
+  },
+  {
+    "code": "fr",
+    "country": "France",
+    "name": "France",
+    "currency": "EUR",
+    "symbol": "€",
+    "rate": 0.92,
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "defaultLanguage": "fr",
+    "active": true,
+    "address": {
+      "cityLabel": "Ville",
+      "regionLabel": "Région",
+      "postalLabel": "Code postal",
+      "companyLabel": "Société (optionnel)",
+      "regionType": "select",
+      "regionOptions": [
+        "Auvergne-Rhône-Alpes",
+        "Bourgogne-Franche-Comté",
+        "Brittany",
+        "Centre-Val de Loire",
+        "Corsica",
+        "Grand Est",
+        "Hauts-de-France",
+        "Île-de-France",
+        "Normandy",
+        "Nouvelle-Aquitaine",
+        "Occitanie",
+        "Pays de la Loire",
+        "Provence-Alpes-Côte d’Azur"
+      ]
+    },
+    "shippingNote": "Le délai de transit est généralement de 20 à 35 jours ouvrés selon la destination, le dédouanement et le transporteur local."
+  }
+]

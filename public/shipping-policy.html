@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shipping Policy · Avelune & Co.</title>
+<style>
+:root{--bg:#f6f2eb;--card:#fffdf9;--line:#e8dfd4;--text:#1f1a16;--muted:#70675d;--dark:#181410;--shadow:0 10px 26px rgba(41,31,20,.06);--radius:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#faf7f2 0%, var(--bg) 100%);color:var(--text);line-height:1.6}
+.container{width:min(980px,92%);margin:0 auto;padding:22px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;display:block}.brand-logo{width:42px;height:42px;display:block}
+.brand-meta small{display:block;font-size:10px;letter-spacing:2px;color:#8d8276;text-transform:uppercase;margin-bottom:3px}
+.brand-meta strong{display:block;font-size:27px;letter-spacing:-.5px}
+.select-row{display:flex;gap:10px;flex-wrap:wrap}
+.select-row select{min-width:140px;height:42px;border-radius:999px;border:1px solid var(--line);padding:0 14px;background:#fff}
+.page{padding:24px}
+.back{display:inline-flex;margin-bottom:16px;text-decoration:none;color:#5f564d}
+h1{font-size:38px;letter-spacing:-.8px;margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:18px;line-height:1.7}
+.section{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;margin-top:14px}
+.section h2{font-size:18px;margin-bottom:8px}
+.section p,.section li{color:#534b43}
+ul{padding-left:20px}
+.badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:#6d6358;margin-bottom:14px}
+
+#languageSelect{display:none!important}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <img class="brand-mark brand-logo" src="/logo.svg" alt="Avelune logo">
+      <div class="brand-meta">
+        <small id="pageKicker">Policy</small>
+        <strong><a href="/">Avelune & Co.</a></strong>
+      </div>
+    </div>
+    <div class="select-row">
+      <select id="marketSelect" onchange="handleMarketChange(this.value)"></select>
+      <select id="languageSelect" onchange="handleLanguageChange(this.value)"></select><span style="display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;border:1px solid #e8dfd4;background:#fff;color:#6f655c;font-size:13px">EN</span>
+    </div>
+  </div>
+
+  <div class="card page">
+    <a class="back" href="/" id="backLink">← Back to store</a>
+    <div class="badge" id="badgeText">Store policy</div>
+    <h1 id="titleText">Shipping Policy</h1>
+    <p class="lead" id="leadText">This page explains how processing, dispatch, transit timing, delays, and address issues are handled for cross-border orders.</p>
+    <div id="sections"></div>
+  </div>
+</div>
+
+<script src="/market-config.js"></script>
+<script>
+const PAGE_KEY = "shipping";
+const PAGE_TEXT = {"en": {"kicker": "Shipping policy", "back": "← Back to store", "badge": "Shipping & dispatch", "title": "Shipping Policy", "lead": "This page explains processing, dispatch, transit timing, delays, address issues, and the shipping offer for orders placed in {market}.", "sections": [{"h": "Processing time", "list": ["Orders are reviewed and prepared before dispatch.", "Processing time can vary depending on order volume, product availability, and operational checks."]}, {"h": "Transit time", "p": "{shippingNote}"}, {"h": "Customs and local delivery", "list": ["Cross-border shipments may be affected by customs inspection, local carrier capacity, or seasonal congestion.", "Final delivery speed may vary by destination and cannot be guaranteed in all cases."]}, {"h": "Shipping rates", "p": "Orders of $45 or more qualify for free shipping. Orders under $45 are charged a flat $8 shipping fee."}, {"h": "Tracking", "p": "When tracking information becomes available, it is shared so customers can follow the shipment during transit."}, {"h": "Split shipments", "p": "Some orders may arrive in separate packages if products are stocked or dispatched from different fulfillment points."}, {"h": "Address accuracy", "list": ["Please review your delivery details carefully before completing checkout.", "If an address is incomplete, incorrect, or undeliverable, transit may be delayed or the shipment may be returned."]}, {"h": "Shipping delays", "p": "If there is a material delay after order acceptance, we may contact the customer with an update and support options where appropriate."}, {"h": "Contact", "p": "For shipping support, status questions, or address issues, contact us by email or WhatsApp and include your order number when possible."}]}, "de": {"kicker": "Versandrichtlinie", "back": "← Zurück zum Shop", "badge": "Versand & Zustellung", "title": "Versandrichtlinie", "lead": "Diese Seite erklärt Bearbeitung, Versand, Laufzeiten, Verzögerungen und Adressprobleme für Bestellungen aus {market}.", "sections": [{"h": "Bearbeitungszeit", "list": ["Bestellungen werden vor dem Versand geprüft und vorbereitet.", "Die Bearbeitungszeit kann je nach Auftragslage, Produktverfügbarkeit und operativen Kontrollen variieren."]}, {"h": "Transportzeit", "p": "{shippingNote}"}, {"h": "Zoll und lokale Zustellung", "list": ["Grenzüberschreitende Sendungen können durch Zollkontrollen, lokale Zusteller oder saisonale Auslastung beeinflusst werden.", "Die endgültige Zustellgeschwindigkeit kann je nach Zielort variieren und nicht in jedem Fall garantiert werden."]}, {"h": "Sendungsverfolgung", "p": "Sobald Tracking-Informationen verfügbar sind, werden sie geteilt, damit Kunden ihre Sendung verfolgen können."}, {"h": "Teillieferungen", "p": "Einige Bestellungen können in mehreren Paketen ankommen, wenn Produkte aus unterschiedlichen Lager- oder Versandpunkten verschickt werden."}, {"h": "Adressgenauigkeit", "list": ["Bitte prüfen Sie Ihre Lieferdaten sorgfältig vor Abschluss der Bestellung.", "Unvollständige, falsche oder unzustellbare Adressen können zu Verzögerungen oder Rücksendungen führen."]}, {"h": "Verspätungen", "p": "Wenn sich eine Bestellung nach Annahme wesentlich verzögert, informieren wir den Kunden mit einem Update und passenden Support-Optionen."}, {"h": "Kontakt", "p": "Bei Fragen zum Versand oder zur Lieferadresse kontaktieren Sie uns per E-Mail oder WhatsApp und nennen Sie nach Möglichkeit Ihre Bestellnummer."}]}, "fr": {"kicker": "Politique d’expédition", "back": "← Retour à la boutique", "badge": "Expédition & livraison", "title": "Politique d’expédition", "lead": "Cette page explique le traitement, l’expédition, les délais, les retards et les problèmes d’adresse pour les commandes passées depuis {market}.", "sections": [{"h": "Temps de préparation", "list": ["Les commandes sont contrôlées et préparées avant expédition.", "Le temps de traitement peut varier selon le volume de commandes, la disponibilité des produits et les contrôles opérationnels."]}, {"h": "Temps de transit", "p": "{shippingNote}"}, {"h": "Douane et livraison locale", "list": ["Les envois transfrontaliers peuvent être affectés par les contrôles douaniers, la capacité du transporteur local ou les pics saisonniers.", "Le délai final de livraison peut varier selon la destination et ne peut pas être garanti dans tous les cas."]}, {"h": "Suivi", "p": "Lorsque les informations de suivi deviennent disponibles, elles sont communiquées afin que le client puisse suivre l’acheminement."}, {"h": "Expéditions séparées", "p": "Certaines commandes peuvent arriver en plusieurs colis si les produits sont expédiés depuis différents points de traitement."}, {"h": "Exactitude de l’adresse", "list": ["Veuillez vérifier soigneusement vos informations de livraison avant de finaliser votre commande.", "Une adresse incomplète, incorrecte ou non distribuable peut entraîner un retard ou un retour de l’envoi."]}, {"h": "Retards", "p": "En cas de retard important après acceptation de la commande, nous pouvons contacter le client avec une mise à jour et des options d’assistance adaptées."}, {"h": "Contact", "p": "Pour toute question liée à l’expédition ou à l’adresse de livraison, contactez-nous par e-mail ou WhatsApp et ajoutez si possible votre numéro de commande."}]}};
+
+function setupSelectors(){
+  const marketSelect = document.getElementById('marketSelect');
+  marketSelect.innerHTML = MARKETS.filter(m => m.active !== false).map(m => `<option value="${m.code}">${m.name} · ${m.currency}</option>`).join('');
+  marketSelect.value = getCurrentMarket().code;
+  syncLanguageSelect();
+}
+function syncLanguageSelect(){
+  const market = getCurrentMarket();
+  const languageSelect = document.getElementById('languageSelect');
+  languageSelect.innerHTML = market.languages.map(l => `<option value="${l}">${l.toUpperCase()}</option>`).join('');
+  languageSelect.value = getCurrentLanguage();
+}
+function handleMarketChange(code){
+  setCurrentMarket(code);
+  syncLanguageSelect();
+  renderPage();
+}
+function handleLanguageChange(lang){
+  setCurrentLanguage(lang);
+  renderPage();
+}
+function pageText(){
+  const lang = getCurrentLanguage();
+  return PAGE_TEXT[lang] || PAGE_TEXT.en;
+}
+async function renderPage(){
+  const settings = await fetch('/api/settings').then(r => r.json());
+  const market = getCurrentMarket();
+  setupSelectors();
+  const txt = pageText();
+  document.title = `${txt.title} · Avelune & Co.`;
+  document.getElementById('pageKicker').textContent = txt.kicker || t('policy');
+  document.getElementById('backLink').textContent = txt.back;
+  document.getElementById('badgeText').textContent = txt.badge;
+  document.getElementById('titleText').textContent = txt.title;
+  document.getElementById('leadText').textContent = txt.lead.replace('{market}', market.name).replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '');
+  document.getElementById('sections').innerHTML = txt.sections.map(section => `
+    <div class="section">
+      <h2>${section.h}</h2>
+      ${section.p ? `<p>${section.p.replace('{supportEmail}', settings.supportEmail || 'support@avelune.co').replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '').replace('{market}', market.name)}</p>` : ''}
+      ${section.list ? `<ul>${section.list.map(item => `<li>${item.replace('{supportEmail}', settings.supportEmail || 'support@avelune.co').replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '').replace('{market}', market.name)}</li>`).join('')}</ul>` : ''}
+    </div>
+  `).join('');
+}
+(async function init(){
+  const settings = await fetch('/api/settings').then(r => r.json());
+  window.DEFAULT_MARKET_CODE = settings.defaultMarketCode || 'us';
+  window.DEFAULT_LANGUAGE_CODE = settings.defaultLanguageCode || 'en';
+  await loadMarkets();
+  renderPage();
+})();
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69dcdbb79ef2731c3237aa99/1jm3bkh9d';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>

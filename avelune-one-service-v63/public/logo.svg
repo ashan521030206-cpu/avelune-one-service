@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Avelune logo">
+  <defs>
+    <linearGradient id="g" x1="8" y1="8" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b1612"/>
+      <stop offset="1" stop-color="#3b3026"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="64" height="64" rx="20" fill="url(#g)"/>
+  <path d="M36 17c7.5 0 14.1 3.8 17.9 9.6-3.1-1.9-6.7-3-10.6-3-11.1 0-20.2 9.1-20.2 20.2 0 4.2 1.3 8.1 3.5 11.3C19.7 51.6 15 44.4 15 36 15 25.5 23.5 17 34 17h2z" fill="#e7d0b2" opacity=".92"/>
+  <path d="M36 24 47 49h-7.2l-2.2-5.3H27L24.8 49H18L29 24h7zm-1 8.1-5 11.8h10L35 32.1z" fill="#f7eee3"/>
+</svg>

@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refund Policy · Avelune & Co.</title>
+<style>
+:root{--bg:#f6f2eb;--card:#fffdf9;--line:#e8dfd4;--text:#1f1a16;--muted:#70675d;--dark:#181410;--shadow:0 10px 26px rgba(41,31,20,.06);--radius:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#faf7f2 0%, var(--bg) 100%);color:var(--text);line-height:1.6}
+.container{width:min(980px,92%);margin:0 auto;padding:22px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;display:block}.brand-logo{width:42px;height:42px;display:block}
+.brand-meta small{display:block;font-size:10px;letter-spacing:2px;color:#8d8276;text-transform:uppercase;margin-bottom:3px}
+.brand-meta strong{display:block;font-size:27px;letter-spacing:-.5px}
+.select-row{display:flex;gap:10px;flex-wrap:wrap}
+.select-row select{min-width:140px;height:42px;border-radius:999px;border:1px solid var(--line);padding:0 14px;background:#fff}
+.page{padding:24px}
+.back{display:inline-flex;margin-bottom:16px;text-decoration:none;color:#5f564d}
+h1{font-size:38px;letter-spacing:-.8px;margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:18px;line-height:1.7}
+.section{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;margin-top:14px}
+.section h2{font-size:18px;margin-bottom:8px}
+.section p,.section li{color:#534b43}
+ul{padding-left:20px}
+.badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:#6d6358;margin-bottom:14px}
+
+#languageSelect{display:none!important}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <img class="brand-mark brand-logo" src="/logo.svg" alt="Avelune logo">
+      <div class="brand-meta">
+        <small id="pageKicker">Policy</small>
+        <strong><a href="/">Avelune & Co.</a></strong>
+      </div>
+    </div>
+    <div class="select-row">
+      <select id="marketSelect" onchange="handleMarketChange(this.value)"></select>
+      <select id="languageSelect" onchange="handleLanguageChange(this.value)"></select><span style="display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;border:1px solid #e8dfd4;background:#fff;color:#6f655c;font-size:13px">EN</span>
+    </div>
+  </div>
+
+  <div class="card page">
+    <a class="back" href="/" id="backLink">← Back to store</a>
+    <div class="badge" id="badgeText">Store policy</div>
+    <h1 id="titleText">Refund Policy</h1>
+    <p class="lead" id="leadText">This page explains return eligibility, damaged or incorrect orders, cancellations, and refund handling.</p>
+    <div id="sections"></div>
+  </div>
+</div>
+
+<script src="/market-config.js"></script>
+<script>
+const PAGE_KEY = "refund";
+const PAGE_TEXT = {"en": {"kicker": "Refund policy", "back": "← Back to store", "badge": "Returns & refunds", "title": "Refund Policy", "lead": "This page explains return eligibility, damaged or incorrect items, cancellations, and refund handling for customers in {market}.", "sections": [{"h": "Return window", "p": "Returns may be accepted for eligible items within the return window stated on the store or product page."}, {"h": "Eligible condition", "list": ["Items should normally be unused or in a resalable condition unless the issue involves damage, defect, or an incorrect shipment.", "Products that are clearly used, altered, or returned outside the allowed conditions may be refused where permitted."]}, {"h": "Non-returnable situations", "list": ["Some hygiene-sensitive, final-sale, custom, or clearly disclosed non-returnable items may not be eligible for return.", "Where an exception applies, it should be stated on the product page or at checkout."]}, {"h": "Damaged or incorrect items", "p": "If an item arrives damaged or incorrect, customers should contact support promptly with the order number and clear evidence so the case can be reviewed."}, {"h": "Order cancellation", "p": "If an order has not yet been processed or dispatched, cancellation may be possible. Once fulfillment is underway, cancellation may no longer be available."}, {"h": "Refund method and timing", "p": "Approved refunds are generally sent back to the original payment method. Processing times can vary depending on the payment provider and the customer’s bank."}, {"h": "Return shipping", "p": "Return shipping responsibility may depend on the reason for the return, destination, and the condition of the item. Support can confirm the next step before a return is sent."}, {"h": "Contact", "p": "For refund or return questions, contact us by email or WhatsApp and include your order number and a short summary of the issue."}]}, "de": {"kicker": "Rückerstattungsrichtlinie", "back": "← Zurück zum Shop", "badge": "Rückgaben & Erstattungen", "title": "Rückerstattungsrichtlinie", "lead": "Diese Seite erklärt Rückgabevoraussetzungen, beschädigte oder falsche Artikel, Stornierungen und Erstattungen für Kunden in {market}.", "sections": [{"h": "Rückgabefrist", "p": "Rückgaben können für geeignete Artikel innerhalb des im Shop oder auf der Produktseite angegebenen Rückgabefensters akzeptiert werden."}, {"h": "Zulässiger Zustand", "list": ["Artikel sollten normalerweise unbenutzt oder in wiederverkaufsfähigem Zustand sein, sofern es sich nicht um Schäden, Mängel oder Falschlieferungen handelt.", "Deutlich benutzte, veränderte oder außerhalb der Bedingungen zurückgesandte Produkte können – soweit zulässig – abgelehnt werden."]}, {"h": "Nicht rückgabefähige Fälle", "list": ["Bestimmte hygieneempfindliche, reduzierte, kundenspezifische oder klar als nicht rückgabefähig gekennzeichnete Artikel können ausgeschlossen sein.", "Wenn eine Ausnahme gilt, sollte dies auf der Produktseite oder im Checkout angegeben sein."]}, {"h": "Beschädigte oder falsche Artikel", "p": "Wenn ein Artikel beschädigt oder falsch ankommt, sollte der Kunde den Support zeitnah mit Bestellnummer und klaren Nachweisen kontaktieren."}, {"h": "Stornierung", "p": "Solange eine Bestellung noch nicht bearbeitet oder versandt wurde, kann eine Stornierung möglich sein. Sobald die Ausführung begonnen hat, ist eine Stornierung möglicherweise nicht mehr verfügbar."}, {"h": "Erstattungsmethode und Dauer", "p": "Genehmigte Erstattungen werden in der Regel auf die ursprüngliche Zahlungsmethode zurückgesendet. Die Bearbeitungsdauer kann je nach Zahlungsdienstleister und Bank variieren."}, {"h": "Rücksendekosten", "p": "Wer die Rücksendekosten trägt, kann vom Rückgabegrund, Zielort und Zustand des Artikels abhängen. Der Support kann den nächsten Schritt vor dem Rückversand bestätigen."}, {"h": "Kontakt", "p": "Für Rückgabe- oder Erstattungsfragen kontaktieren Sie uns per E-Mail oder WhatsApp und nennen Sie Ihre Bestellnummer sowie eine kurze Problembeschreibung."}]}, "fr": {"kicker": "Politique de remboursement", "back": "← Retour à la boutique", "badge": "Retours & remboursements", "title": "Politique de remboursement", "lead": "Cette page explique les conditions de retour, les articles endommagés ou incorrects, les annulations et les remboursements pour les clients de {market}.", "sections": [{"h": "Délai de retour", "p": "Les retours peuvent être acceptés pour les articles éligibles dans le délai indiqué sur la boutique ou sur la page produit."}, {"h": "État des articles", "list": ["Les articles doivent généralement être inutilisés ou dans un état revendable, sauf en cas de dommage, défaut ou erreur d’expédition.", "Les produits manifestement utilisés, modifiés ou retournés hors conditions peuvent être refusés lorsque cela est autorisé."]}, {"h": "Cas non retournables", "list": ["Certains articles sensibles à l’hygiène, en vente finale, personnalisés ou clairement exclus du retour peuvent ne pas être éligibles.", "Lorsqu’une exception s’applique, elle doit être indiquée sur la page produit ou au moment du paiement."]}, {"h": "Articles endommagés ou incorrects", "p": "Si un article arrive endommagé ou incorrect, le client doit contacter rapidement le support avec le numéro de commande et des preuves claires."}, {"h": "Annulation", "p": "Si une commande n’a pas encore été traitée ou expédiée, son annulation peut être possible. Une fois la préparation ou l’expédition commencée, l’annulation peut ne plus être disponible."}, {"h": "Mode et délai de remboursement", "p": "Les remboursements approuvés sont généralement renvoyés vers le moyen de paiement initial. Les délais peuvent varier selon le prestataire de paiement et la banque du client."}, {"h": "Frais de retour", "p": "La prise en charge des frais de retour peut dépendre du motif du retour, de la destination et de l’état du produit. Le support peut confirmer la marche à suivre avant tout renvoi."}, {"h": "Contact", "p": "Pour toute question sur les retours ou remboursements, contactez-nous par e-mail ou WhatsApp en indiquant votre numéro de commande et un bref résumé du problème."}]}};
+
+function setupSelectors(){
+  const marketSelect = document.getElementById('marketSelect');
+  marketSelect.innerHTML = MARKETS.filter(m => m.active !== false).map(m => `<option value="${m.code}">${m.name} · ${m.currency}</option>`).join('');
+  marketSelect.value = getCurrentMarket().code;
+  syncLanguageSelect();
+}
+function syncLanguageSelect(){
+  const market = getCurrentMarket();
+  const languageSelect = document.getElementById('languageSelect');
+  languageSelect.innerHTML = market.languages.map(l => `<option value="${l}">${l.toUpperCase()}</option>`).join('');
+  languageSelect.value = getCurrentLanguage();
+}
+function handleMarketChange(code){
+  setCurrentMarket(code);
+  syncLanguageSelect();
+  renderPage();
+}
+function handleLanguageChange(lang){
+  setCurrentLanguage(lang);
+  renderPage();
+}
+function pageText(){
+  const lang = getCurrentLanguage();
+  return PAGE_TEXT[lang] || PAGE_TEXT.en;
+}
+async function renderPage(){
+  const settings = await fetch('/api/settings').then(r => r.json());
+  const market = getCurrentMarket();
+  setupSelectors();
+  const txt = pageText();
+  document.title = `${txt.title} · Avelune & Co.`;
+  document.getElementById('pageKicker').textContent = txt.kicker || t('policy');
+  document.getElementById('backLink').textContent = txt.back;
+  document.getElementById('badgeText').textContent = txt.badge;
+  document.getElementById('titleText').textContent = txt.title;
+  document.getElementById('leadText').textContent = txt.lead.replace('{market}', market.name).replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '');
+  document.getElementById('sections').innerHTML = txt.sections.map(section => `
+    <div class="section">
+      <h2>${section.h}</h2>
+      ${section.p ? `<p>${section.p.replace('{supportEmail}', settings.supportEmail || 'support@avelune.co').replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '').replace('{market}', market.name)}</p>` : ''}
+      ${section.list ? `<ul>${section.list.map(item => `<li>${item.replace('{supportEmail}', settings.supportEmail || 'support@avelune.co').replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '').replace('{market}', market.name)}</li>`).join('')}</ul>` : ''}
+    </div>
+  `).join('');
+}
+(async function init(){
+  const settings = await fetch('/api/settings').then(r => r.json());
+  window.DEFAULT_MARKET_CODE = settings.defaultMarketCode || 'us';
+  window.DEFAULT_LANGUAGE_CODE = settings.defaultLanguageCode || 'en';
+  await loadMarkets();
+  renderPage();
+})();
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69dcdbb79ef2731c3237aa99/1jm3bkh9d';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>

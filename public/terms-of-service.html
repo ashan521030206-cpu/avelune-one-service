@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service · Avelune & Co.</title>
+<style>
+:root{--bg:#f6f2eb;--card:#fffdf9;--line:#e8dfd4;--text:#1f1a16;--muted:#70675d;--dark:#181410;--shadow:0 10px 26px rgba(41,31,20,.06);--radius:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#faf7f2 0%, var(--bg) 100%);color:var(--text);line-height:1.6}
+.container{width:min(980px,92%);margin:0 auto;padding:22px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;display:block}.brand-logo{width:42px;height:42px;display:block}
+.brand-meta small{display:block;font-size:10px;letter-spacing:2px;color:#8d8276;text-transform:uppercase;margin-bottom:3px}
+.brand-meta strong{display:block;font-size:27px;letter-spacing:-.5px}
+.select-row{display:flex;gap:10px;flex-wrap:wrap}
+.select-row select{min-width:140px;height:42px;border-radius:999px;border:1px solid var(--line);padding:0 14px;background:#fff}
+.page{padding:24px}
+.back{display:inline-flex;margin-bottom:16px;text-decoration:none;color:#5f564d}
+h1{font-size:38px;letter-spacing:-.8px;margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:18px;line-height:1.7}
+.section{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;margin-top:14px}
+.section h2{font-size:18px;margin-bottom:8px}
+.section p,.section li{color:#534b43}
+ul{padding-left:20px}
+.badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:#6d6358;margin-bottom:14px}
+
+#languageSelect{display:none!important}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <img class="brand-mark brand-logo" src="/logo.svg" alt="Avelune logo">
+      <div class="brand-meta">
+        <small id="pageKicker">Policy</small>
+        <strong><a href="/">Avelune & Co.</a></strong>
+      </div>
+    </div>
+    <div class="select-row">
+      <select id="marketSelect" onchange="handleMarketChange(this.value)"></select>
+      <select id="languageSelect" onchange="handleLanguageChange(this.value)"></select><span style="display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;border:1px solid #e8dfd4;background:#fff;color:#6f655c;font-size:13px">EN</span>
+    </div>
+  </div>
+
+  <div class="card page">
+    <a class="back" href="/" id="backLink">← Back to store</a>
+    <div class="badge" id="badgeText">Store policy</div>
+    <h1 id="titleText">Terms of Service</h1>
+    <p class="lead" id="leadText">These terms explain the basic rules for browsing, ordering, payments, availability, shipping, and acceptable use of the storefront.</p>
+    <div id="sections"></div>
+  </div>
+</div>
+
+<script src="/market-config.js"></script>
+<script>
+const PAGE_KEY = "terms";
+const PAGE_TEXT = {"en": {"kicker": "Store terms", "back": "← Back to store", "badge": "Rules & conditions", "title": "Terms of Service", "lead": "These terms explain the basic rules for browsing, ordering, payments, availability, shipping, and acceptable use of the storefront for customers shopping in {market}.", "sections": [{"h": "Store use", "p": "By using this storefront, you agree to provide accurate information, use the site lawfully, and not interfere with store operations or security."}, {"h": "Product information", "p": "We aim to present product details, images, and pricing clearly, but minor differences in appearance, packaging, or display may occur depending on screens, batches, or suppliers."}, {"h": "Order acceptance", "p": "Submitting an order request does not guarantee acceptance. Orders may be reviewed, limited, delayed, or cancelled in cases involving errors, stock issues, fraud concerns, or operational constraints."}, {"h": "Pricing and currency", "p": "Prices may vary by market and displayed currency. Duties, taxes, import charges, or local handling fees may be separate unless expressly included."}, {"h": "Shipping and delivery", "p": "Shipping timing varies by destination. See the Shipping Policy for more detailed information about processing, transit, delays, and address accuracy."}, {"h": "Returns and refunds", "p": "Return and refund handling depends on item eligibility and the circumstances of the order. See the Refund Policy for the current process and conditions."}, {"h": "Intellectual property", "p": "Store content, branding, layout, product media, and related materials remain protected by applicable intellectual property rights and may not be copied or reused without permission."}, {"h": "Liability", "p": "To the extent permitted by law, we aim to provide the storefront on a reasonable-efforts basis and do not promise uninterrupted availability or error-free operation at all times."}, {"h": "Contact", "p": "For store, order, or legal questions, contact {supportEmail}."}]}, "de": {"kicker": "Shop-Bedingungen", "back": "← Zurück zum Shop", "badge": "Regeln & Bedingungen", "title": "Nutzungsbedingungen", "lead": "Diese Bedingungen erklären die grundlegenden Regeln für Nutzung, Bestellung, Zahlung, Verfügbarkeit, Versand und zulässige Nutzung des Shops für Kunden in {market}.", "sections": [{"h": "Nutzung des Shops", "p": "Durch die Nutzung dieses Shops erklären Sie sich damit einverstanden, korrekte Angaben zu machen, den Shop rechtmäßig zu nutzen und dessen Betrieb oder Sicherheit nicht zu beeinträchtigen."}, {"h": "Produktinformationen", "p": "Wir bemühen uns um eine klare Darstellung von Produktdetails, Bildern und Preisen. Geringfügige Unterschiede bei Aussehen, Verpackung oder Anzeige können je nach Bildschirm, Charge oder Lieferquelle auftreten."}, {"h": "Bestellannahme", "p": "Die Abgabe einer Bestellung garantiert nicht automatisch deren Annahme. Bestellungen können bei Fehlern, Lagerproblemen, Betrugsverdacht oder betrieblichen Einschränkungen geprüft, begrenzt, verzögert oder storniert werden."}, {"h": "Preise und Währung", "p": "Preise können je nach Markt und angezeigter Währung variieren. Zölle, Steuern, Einfuhrabgaben oder lokale Bearbeitungsgebühren können zusätzlich anfallen, sofern nicht ausdrücklich eingeschlossen."}, {"h": "Versand und Lieferung", "p": "Die Lieferzeit hängt vom Zielort ab. Weitere Informationen zu Bearbeitung, Versand, Verzögerungen und Adressgenauigkeit finden Sie in der Versandrichtlinie."}, {"h": "Rückgaben und Erstattungen", "p": "Rückgaben und Erstattungen hängen von der Eignung des Artikels und den Umständen der Bestellung ab. Einzelheiten finden Sie in der Rückerstattungsrichtlinie."}, {"h": "Geistiges Eigentum", "p": "Inhalte, Branding, Layout, Produktmedien und zugehörige Materialien des Shops sind durch geltende Rechte des geistigen Eigentums geschützt und dürfen ohne Erlaubnis nicht kopiert oder wiederverwendet werden."}, {"h": "Haftung", "p": "Soweit gesetzlich zulässig, stellen wir den Shop nach bestem Aufwand bereit und garantieren keine ununterbrochene Verfügbarkeit oder vollständige Fehlerfreiheit zu jeder Zeit."}, {"h": "Kontakt", "p": "Bei Fragen zum Shop, zu Bestellungen oder zu rechtlichen Themen kontaktieren Sie {supportEmail}."}]}, "fr": {"kicker": "Conditions de la boutique", "back": "← Retour à la boutique", "badge": "Règles & conditions", "title": "Conditions d’utilisation", "lead": "Ces conditions expliquent les règles générales de navigation, commande, paiement, disponibilité, expédition et usage acceptable de la boutique pour les clients de {market}.", "sections": [{"h": "Utilisation de la boutique", "p": "En utilisant cette boutique, vous acceptez de fournir des informations exactes, d’utiliser le site légalement et de ne pas perturber son fonctionnement ou sa sécurité."}, {"h": "Informations produit", "p": "Nous cherchons à présenter clairement les détails, images et prix des produits. De légères différences d’apparence, d’emballage ou d’affichage peuvent toutefois survenir selon les écrans, lots ou fournisseurs."}, {"h": "Acceptation des commandes", "p": "Le fait de soumettre une commande ne garantit pas automatiquement son acceptation. Les commandes peuvent être examinées, limitées, retardées ou annulées en cas d’erreur, de rupture de stock, de suspicion de fraude ou de contrainte opérationnelle."}, {"h": "Prix et devise", "p": "Les prix peuvent varier selon le marché et la devise affichée. Les droits, taxes, frais d’importation ou frais locaux de traitement peuvent être distincts sauf indication contraire expresse."}, {"h": "Expédition et livraison", "p": "Les délais de livraison dépendent de la destination. Veuillez consulter la Politique d’expédition pour plus d’informations sur le traitement, le transit, les retards et l’exactitude de l’adresse."}, {"h": "Retours et remboursements", "p": "Les retours et remboursements dépendent de l’éligibilité du produit et des circonstances de la commande. Consultez la Politique de remboursement pour connaître les conditions en vigueur."}, {"h": "Propriété intellectuelle", "p": "Le contenu, l’identité visuelle, la structure, les médias produits et les autres éléments de la boutique restent protégés par les droits de propriété intellectuelle applicables et ne peuvent pas être copiés ou réutilisés sans autorisation."}, {"h": "Responsabilité", "p": "Dans la mesure permise par la loi, nous fournissons la boutique selon un standard raisonnable d’effort et ne garantissons pas une disponibilité ininterrompue ni l’absence totale d’erreurs à tout moment."}, {"h": "Contact", "p": "Pour toute question sur la boutique, une commande ou un sujet juridique, contactez {supportEmail}."}]}};
+
+function setupSelectors(){
+  const marketSelect = document.getElementById('marketSelect');
+  marketSelect.innerHTML = MARKETS.filter(m => m.active !== false).map(m => `<option value="${m.code}">${m.name} · ${m.currency}</option>`).join('');
+  marketSelect.value = getCurrentMarket().code;
+  syncLanguageSelect();
+}
+function syncLanguageSelect(){
+  const market = getCurrentMarket();
+  const languageSelect = document.getElementById('languageSelect');
+  languageSelect.innerHTML = market.languages.map(l => `<option value="${l}">${l.toUpperCase()}</option>`).join('');
+  languageSelect.value = getCurrentLanguage();
+}
+function handleMarketChange(code){
+  setCurrentMarket(code);
+  syncLanguageSelect();
+  renderPage();
+}
+function handleLanguageChange(lang){
+  setCurrentLanguage(lang);
+  renderPage();
+}
+function pageText(){
+  const lang = getCurrentLanguage();
+  return PAGE_TEXT[lang] || PAGE_TEXT.en;
+}
+async function renderPage(){
+  const settings = await fetch('/api/settings').then(r => r.json());
+  const market = getCurrentMarket();
+  setupSelectors();
+  const txt = pageText();
+  document.title = `${txt.title} · Avelune & Co.`;
+  document.getElementById('pageKicker').textContent = txt.kicker || t('policy');
+  document.getElementById('backLink').textContent = txt.back;
+  document.getElementById('badgeText').textContent = txt.badge;
+  document.getElementById('titleText').textContent = txt.title;
+  document.getElementById('leadText').textContent = txt.lead.replace('{market}', market.name).replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '');
+  document.getElementById('sections').innerHTML = txt.sections.map(section => `
+    <div class="section">
+      <h2>${section.h}</h2>
+      ${section.p ? `<p>${section.p.replace('{supportEmail}', settings.supportEmail || 'support@avelune.co').replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '').replace('{market}', market.name)}</p>` : ''}
+      ${section.list ? `<ul>${section.list.map(item => `<li>${item.replace('{supportEmail}', settings.supportEmail || 'support@avelune.co').replace('{shippingNote}', market.shippingNote || settings.deliveryNote || '').replace('{market}', market.name)}</li>`).join('')}</ul>` : ''}
+    </div>
+  `).join('');
+}
+(async function init(){
+  const settings = await fetch('/api/settings').then(r => r.json());
+  window.DEFAULT_MARKET_CODE = settings.defaultMarketCode || 'us';
+  window.DEFAULT_LANGUAGE_CODE = settings.defaultLanguageCode || 'en';
+  await loadMarkets();
+  renderPage();
+})();
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69dcdbb79ef2731c3237aa99/1jm3bkh9d';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>

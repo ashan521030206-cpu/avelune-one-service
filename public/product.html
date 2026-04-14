@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product · Avelune & Co.</title>
+<style>
+:root{--bg:#f6f2eb;--card:#fffdf9;--line:#e8dfd4;--text:#1f1a16;--muted:#70675d;--dark:#181410;--soft:#f3ece2;--soft-2:#faf6f0;--shadow:0 10px 26px rgba(41,31,20,.06);--radius:24px}
+*{box-sizing:border-box;margin:0;padding:0} body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#faf7f2 0%, var(--bg) 100%);color:var(--text);line-height:1.5}
+a{text-decoration:none;color:inherit} button,input,select,textarea{font:inherit}
+.container{width:min(1200px,92%);margin:0 auto}
+.back-link{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:14px}
+.mobile-support-btn{position:fixed;right:14px;bottom:14px;z-index:999999;display:none;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:none;border-radius:999px;background:var(--dark);color:#fff;box-shadow:0 10px 24px rgba(23,19,16,.18);cursor:pointer}
+.mobile-support-btn svg{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{min-height:46px;padding:0 18px;border:none;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s ease}.btn-dark{background:var(--dark);color:#fff}.btn-light{background:#fff;color:var(--text);border:1px solid var(--line)}
+.topbar{background:#171310;color:#fff;text-align:center;padding:12px 14px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.header{padding:18px 0}.header-row{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;display:block}.brand-logo{width:42px;height:42px;display:block}.brand-meta small{display:block;font-size:10px;letter-spacing:2px;color:#8d8276;text-transform:uppercase;margin-bottom:3px}.brand-meta strong{display:block;font-size:27px;letter-spacing:-.5px}
+.select-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.select-row select{min-width:140px;height:42px;border-radius:999px;border:1px solid var(--line);padding:0 14px;background:#fff}
+.cart-btn{min-height:42px;padding:0 14px;border:none;border-radius:999px;background:var(--dark);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}
+.cart-btn .count{min-width:22px;height:22px;border-radius:999px;background:#fff;color:var(--dark);display:grid;place-items:center;font-size:12px;font-weight:700}
+.cart-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.drawer-overlay{position:fixed;inset:0;background:rgba(18,14,11,.28);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.2s ease;z-index:90}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.cart-drawer{position:fixed;top:0;right:0;height:100vh;width:min(420px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgba(32,24,16,.12);transform:translateX(100%);transition:.24s ease;z-index:100;display:flex;flex-direction:column}
+.cart-drawer.show{transform:translateX(0)}
+.cart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px;border-bottom:1px solid var(--line)}
+.close{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.cart-body{padding:20px;display:flex;flex-direction:column;gap:14px;height:100%;overflow:auto}
+.cart-items{display:grid;gap:12px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid #eee6dc;font-size:14px}
+.cart-item-meta{display:grid;gap:6px;min-width:0}
+.cart-line-top{display:flex;gap:10px;align-items:flex-start}
+.cart-thumb{width:56px;height:56px;border-radius:14px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}
+.cart-thumb img{width:100%;height:100%;object-fit:contain;background:#f7f3ed;padding:4px}
+.cart-line-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:2px}
+.cart-mini-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.cart-mini-qty button{width:28px;height:28px;border:none;background:#fff;cursor:pointer}
+.cart-mini-qty span{min-width:28px;height:28px;display:grid;place-items:center;font-size:12px}
+.remove-link{border:none;background:transparent;color:#8a5d4a;cursor:pointer;font-size:12px;padding:0}
+.summary-lines{display:grid;gap:10px}
+.summary-line{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.summary-total{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700;padding-top:12px;border-top:1px solid var(--line)}
+.summary-note{font-size:12px;color:#7c7166;line-height:1.6}
+.layout{display:grid;grid-template-columns:1.02fr .98fr;gap:24px;padding:10px 0 28px}.gallery-box,.info-box{padding:24px}
+.main-image{height:520px;border-radius:22px;background:linear-gradient(135deg,#efe6d9,#fff,#e8dfd3);overflow:hidden;display:flex;align-items:center;justify-content:center}.main-image img{width:100%;height:100%;object-fit:contain;background:#f7f3ed;padding:12px}
+.thumb-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.thumb{height:92px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:pointer}.thumb img{width:100%;height:100%;object-fit:contain;background:#f7f3ed;padding:6px}
+.badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:var(--soft);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7a6c60}
+h1{font-size:40px;letter-spacing:-.8px;margin-top:14px}.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:12px}.price{font-size:34px;font-weight:700;margin-top:18px}.compare{font-size:15px;color:#999;text-decoration:line-through;margin-left:10px}.desc{color:var(--muted);margin-top:16px;font-size:15px}
+.option-block{margin-top:16px}.option-label{font-size:13px;font-weight:700;margin-bottom:8px}.option-values{display:flex;gap:8px;flex-wrap:wrap}.option-value{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}.option-value.active{background:var(--dark);color:#fff;border-color:var(--dark)}.option-value.disabled{opacity:.45;pointer-events:none}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}.qty button{width:34px;height:34px;border:none;background:#fff;cursor:pointer}.qty span{min-width:36px;height:34px;display:grid;place-items:center}
+.selected{font-size:13px;color:#6d6358;margin-top:14px}.action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.trust div{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--soft-2);font-size:13px;color:#5f564d}.details{display:grid;gap:8px;margin-top:18px}.details div{font-size:14px;color:#5f564d}
+.related{padding:24px;margin-bottom:30px}.related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}.related-card{padding:14px;border:1px solid var(--line);border-radius:20px;background:#fff}.related-card .img{height:150px;border-radius:16px;background:linear-gradient(135deg,#efe6d9,#fff,#e8dfd3);overflow:hidden}.related-card .img img{width:100%;height:100%;object-fit:contain;background:#f7f3ed;padding:8px}.related-card h3{font-size:16px;margin-top:10px}.related-card p{font-size:13px;color:var(--muted);margin-top:6px;min-height:40px}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}.main-image{height:360px}.related-grid{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr}}
+@media (max-width:560px){.thumb-row{grid-template-columns:repeat(3,1fr)}.related-grid{grid-template-columns:1fr}.cart-drawer{width:100%;border-left:none}.select-row{width:100%}.select-row select,.cart-btn,.select-row a.btn{flex:1 1 0;min-width:0}.mobile-support-btn{display:inline-flex}}
+
+#languageSelect{display:none!important}
+</style>
+</head>
+<body>
+<div class="topbar" id="announcement">Loading...</div>
+<div class="container header">
+  <div class="header-row">
+    <div class="brand">
+      <img class="brand-mark brand-logo" src="/logo.svg" alt="Avelune logo">
+      <div class="brand-meta"><small id="productKicker">Product details</small><strong><a href="/">Avelune & Co.</a></strong></div>
+    </div>
+    <div class="select-row">
+      <select id="marketSelect" onchange="handleMarketChange(this.value)"></select>
+      <select id="languageSelect" onchange="handleLanguageChange(this.value)"></select><span style="display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;border:1px solid #e8dfd4;background:#fff;color:#6f655c;font-size:13px">EN</span>
+      <a class="btn btn-light" id="trackOrderHeaderBtn" href="/order-lookup">Track order</a>
+      <button class="cart-btn" id="cartButton" type="button" onclick="toggleCartDrawer(true)">
+        <span class="cart-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1.4"></circle>
+            <circle cx="18" cy="20" r="1.4"></circle>
+            <path d="M3 4h2l2.2 9.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H7.2"></path>
+          </svg>
+        </span>
+        <span id="cartButtonLabel">Cart</span>
+        <span class="count" id="headerCartCount">0</span>
+      </button>
+    </div>
+  </div>
+</div>
+<main class="container">
+  <div style="padding-top:10px"><a class="back-link" href="/" id="backToStoreBtn"><span aria-hidden="true">←</span><span id="backToStoreBtnLabel">Back to store</span></a></div>
+<section class="layout">
+  <div class="card gallery-box"><div class="main-image" id="mainImage"></div><div class="thumb-row" id="thumbRow"></div></div>
+  <div class="card info-box">
+    <div class="badge" id="categoryBadge"></div>
+    <h1 id="productName"></h1>
+    <div class="meta"><span id="ratingMeta"></span><span>·</span><span id="reviewMeta"></span><span>·</span><span id="skuMeta"></span></div>
+    <div class="price" id="priceLine"></div>
+    <div id="stockMeta" style="margin-top:10px"></div>
+    <div class="desc" id="productDesc"></div>
+    <div id="optionArea"></div>
+    <div class="selected" id="selectedSummary"></div>
+    <div class="action-row"><div class="qty"><button onclick="changeQty(-1)">−</button><span id="qtyNum">1</span><button onclick="changeQty(1)">+</button></div><button class="btn btn-dark" id="addBtn">Add to cart</button><button class="btn btn-light" id="buyBtn">Buy now</button></div>
+    <div style="margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--soft-2);font-size:13px;color:#5f564d" id="shippingThresholdNote">Free shipping on orders of $45 or more. Orders under $45 are charged a flat $8 shipping fee.</div><div style="margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#fff;font-size:13px;color:#5f564d" id="purchaseReassurance">Choose your options carefully before checkout. You can track your order later with your order number and email.</div><div class="trust"><div id="trustLine1">Secure checkout</div><div id="trustLine2">Fast order support</div><div id="trustLine3">Tracked delivery</div></div>
+    <div style="margin-top:18px;font-size:13px;font-weight:700;color:#534a42">Product details</div><div class="details" id="featureList"></div>
+  </div>
+</section>
+<section class="card related" id="reviewsWrap"><div class="badge" id="feedbackBadge">Customer feedback</div><h2 style="font-size:30px;letter-spacing:-.6px;margin-top:14px" id="reviewsTitle">What customers are saying</h2><div class="related-grid" id="productReviews" style="margin-top:16px"></div></section>
+<section class="card related"><div class="badge" id="relatedBadge">You may also like</div><h2 style="font-size:30px;letter-spacing:-.6px;margin-top:14px" id="relatedHeading">Related products</h2><div class="related-grid" id="relatedGrid"></div></section>
+</main>
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleCartDrawer(false)"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <div>
+      <strong id="orderSummaryTitle">Order Summary</strong>
+      <div style="font-size:12px;color:var(--muted)" id="reviewBeforeCheckoutText">Review your items before checkout</div>
+    </div>
+    <button class="close" type="button" onclick="toggleCartDrawer(false)">✕</button>
+  </div>
+  <div class="cart-body">
+    <div class="cart-items" id="cartItems"></div>
+    <div class="summary-lines">
+      <div class="summary-line"><span id="subtotalLabel">Subtotal</span><strong id="subtotal">$0.00</strong></div>
+      <div class="summary-line"><span id="shippingLabel">Shipping</span><strong id="shippingFee">Free</strong></div>
+    </div>
+    <div class="summary-total"><span id="totalLabel">Total</span><strong id="grandTotal">$0.00</strong></div>
+    <div class="summary-note" id="freeShippingNote">Free shipping on orders of $45 or more.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
+      <button class="btn btn-light" type="button" id="continueShoppingBtn" onclick="toggleCartDrawer(false)">Continue shopping</button>
+      <a class="btn btn-dark" id="continueToPaymentBtn" href="/checkout" onclick="goCheckout(event)">Continue to payment</a>
+    </div>
+    <div class="summary-note">Shipping is free at $45+. Orders under $45 are charged a flat $8 shipping fee.</div>
+  </div>
+</aside>
+<script src="/market-config.js"></script>
+<script>
+let product=null, products=[], categories=[], settings={}, selectedOptions={}, qty=1, reviews=[];
+
+function normalizeFrontendOptionValues(values){
+  if (Array.isArray(values)) {
+    const joined = values.map(v => String(v ?? '')).join(',');
+    return joined.split(/[，,\n\r\/;|]+/).map(v => v.trim()).filter(Boolean);
+  }
+  return String(values || '').split(/[，,\n\r\/;|]+/).map(v => v.trim()).filter(Boolean);
+}
+function normalizeFrontendOptions(options){
+  if (!Array.isArray(options)) return [];
+  return options.map(opt => ({
+    ...opt,
+    name: String(opt?.name || '').trim(),
+    values: normalizeFrontendOptionValues(opt?.values || [])
+  })).filter(opt => opt.name && opt.values.length);
+}
+const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '');
+function money(n){return moneyByMarket(n)}
+function saveCart(cart){localStorage.setItem('avelune_cart', JSON.stringify(cart))}
+function getCart(){return JSON.parse(localStorage.getItem('avelune_cart')||'[]')}
+function toggleCartDrawer(show){
+  document.getElementById('cartDrawer').classList.toggle('show', !!show);
+  document.getElementById('drawerOverlay').classList.toggle('show', !!show);
+  document.body.style.overflow = show ? 'hidden' : '';
+}
+function getFreeShippingThreshold(){ return Number(settings.freeShippingThreshold || 45); }
+function getFlatShippingRate(){ return Number(settings.flatShippingRate || 8); }
+function calcShipping(subtotal){ return subtotal >= getFreeShippingThreshold() || subtotal === 0 ? 0 : getFlatShippingRate(); }
+function renderCart(){
+  const cart = getCart();
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const shipping = calcShipping(subtotal);
+  const total = subtotal + shipping;
+  const countEl = document.getElementById('headerCartCount');
+  if (countEl) countEl.textContent = count;
+  document.getElementById('subtotal').textContent = moneyByMarket(subtotal);
+  document.getElementById('shippingFee').textContent = shipping ? moneyByMarket(shipping) : 'Free';
+  document.getElementById('grandTotal').textContent = moneyByMarket(total);
+  document.getElementById('freeShippingNote').textContent = count === 0
+    ? `Free shipping on orders of ${moneyByMarket(getFreeShippingThreshold())} or more.`
+    : (subtotal < getFreeShippingThreshold()
+      ? `Add ${moneyByMarket(getFreeShippingThreshold() - subtotal)} more to unlock free shipping.`
+      : `Free shipping unlocked on this order.`);
+  document.getElementById('cartItems').innerHTML = cart.length ? cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-meta">
+        <div class="cart-line-top">
+          <div class="cart-thumb">${item.image ? `<img src="${item.image}" alt="">` : ''}</div>
+          <div style="min-width:0">
+            <div style="font-weight:600">${item.title}</div>
+            ${item.variantLabel ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">${item.variantLabel}</div>` : ''}
+          </div>
+        </div>
+        <div class="cart-line-actions">
+          <div class="cart-mini-qty">
+            <button type="button" onclick="changeCartQty('${String(item.key).replace(/'/g, "\\'")}', -1)">−</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="changeCartQty('${String(item.key).replace(/'/g, "\\'")}', 1)">+</button>
+          </div>
+          <button type="button" class="remove-link" onclick="removeCartItem('${String(item.key).replace(/'/g, "\\'")}')">Remove</button>
+        </div>
+      </div>
+      <div style="font-weight:600">${moneyByMarket(item.price * item.qty)}</div>
+    </div>
+  `).join('') : `<div style="font-size:14px;color:var(--muted)">${t('emptyCart')}</div>`;
+}
+function changeCartQty(key, delta){
+  const cart = getCart();
+  const item = cart.find(x => x.key === key);
+  if (!item) return;
+  item.qty += delta;
+  const next = cart.filter(x => x.qty > 0);
+  saveCart(next);
+  renderCart();
+}
+function removeCartItem(key){
+  const cart = getCart().filter(x => x.key !== key);
+  saveCart(cart);
+  renderCart();
+}
+function goCheckout(event){
+  const cart = getCart();
+  if (!cart.length) {
+    event.preventDefault();
+    return;
+  }
+}
+async function api(path){return fetch(path).then(r=>r.json())}
+function categoryName(id){const c=categories.find(x=>Number(x.id)===Number(id)); return c?localizedCategoryName(c):'Collection'}
+function translated(p){ return localizedProductData(p); }
+function humanizeCustomFieldLabel(key){
+  return String(key || '')
+    .replace(/([A-Z])/g, ' $1')
+    .replace(/^./, s => s.toUpperCase())
+    .trim();
+}
+function renderDetailBlocks(product){
+  const featureLines = (product.features || []).map(f => `<div>• ${f}</div>`);
+  const customLines = Object.entries(product.customFields || {})
+    .filter(([, value]) => String(value || '').trim())
+    .map(([key, value]) => `<div><strong>${humanizeCustomFieldLabel(key)}:</strong> ${value}</div>`);
+  document.getElementById('featureList').innerHTML = [...featureLines, ...customLines].join('');
+}
+function stockPill(inventory){
+  if(Number(inventory)<=0) return `<span style="display:inline-flex;padding:6px 10px;border-radius:999px;background:#f8ecea;color:#9b3d33;font-size:12px;font-weight:700">${t('soldOut')}</span>`;
+  if(Number(inventory)<=10) return `<span style="display:inline-flex;padding:6px 10px;border-radius:999px;background:#fbf1e6;color:#b06b1f;font-size:12px;font-weight:700">${t('lowStock')}</span>`;
+  return `<span style="display:inline-flex;padding:6px 10px;border-radius:999px;background:#edf7f1;color:#1f7a4f;font-size:12px;font-weight:700">${t('inStock')}</span>`;
+}
+function setupSelectors(){
+  const marketSelect = document.getElementById('marketSelect');
+  const languageSelect = document.getElementById('languageSelect');
+  marketSelect.innerHTML = MARKETS.filter(m => m.active !== false).map(m => `<option value="${m.code}">${m.name} · ${m.currency}</option>`).join('');
+  marketSelect.value = getCurrentMarket().code;
+  syncLanguageSelect();
+}
+function syncLanguageSelect(){
+  const market = getCurrentMarket();
+  const languageSelect = document.getElementById('languageSelect');
+  languageSelect.innerHTML = market.languages.map(l => `<option value="${l}">${l.toUpperCase()}</option>`).join('');
+  languageSelect.value = getCurrentLanguage();
+}
+function handleMarketChange(code){ setCurrentMarket(code); syncLanguageSelect(); init(); }
+function handleLanguageChange(lang){ setCurrentLanguage(lang); init(); }
+function resolveVariant(){ if(!product.variants||!product.variants.length) return null; return product.variants.find(v => Object.entries(v.optionValues||{}).every(([k,val]) => selectedOptions[k]===val)) || null; }
+function renderImages(){
+  const images=[product.coverImage,...(product.gallery||[])].filter(Boolean);
+  document.getElementById('mainImage').innerHTML = images.length ? `<img id="mainImgEl" src="${images[0]}">` : '<div></div>';
+  document.getElementById('thumbRow').innerHTML = images.map(u => `<button type="button" class="thumb" data-img="${u}"><img src="${u}"></button>`).join('');
+}
+function switchImg(u){const el=document.getElementById('mainImgEl'); if(el) el.src=u}
+
+document.addEventListener('click', function(e){
+  const thumb = e.target.closest('[data-img]');
+  if (thumb) {
+    switchImg(thumb.getAttribute('data-img'));
+    return;
+  }
+  const opt = e.target.closest('[data-option-name][data-option-value]');
+  if (opt) {
+    pickOption(opt.getAttribute('data-option-name'), opt.getAttribute('data-option-value'));
+  }
+});
+function renderOptions(){
+  document.getElementById('optionArea').innerHTML = (product.options || []).map(opt => `
+    <div class="option-block">
+      <div class="option-label">${opt.name}</div>
+      <div class="option-values">
+        ${(opt.values || []).map(v => `
+          <button
+            type="button"
+            class="option-value ${selectedOptions[opt.name] === v ? 'active' : ''}"
+            data-option-name="${opt.name}"
+            data-option-value="${String(v)}"
+          >${v}</button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+function pickOption(name,val){selectedOptions[name]=val; renderOptions(); updateInfo();}
+function changeQty(d){qty+=d; if(qty<1) qty=1; document.getElementById('qtyNum').textContent=qty}
+function updateInfo(){
+  const variant=resolveVariant(); const price=variant?variant.price:product.price; const inv=variant?variant.inventory:product.inventory; const sku=variant?variant.sku:product.sku;
+  document.getElementById('priceLine').innerHTML = `${money(price)} ${Number(product.comparePrice)>Number(price)?`<span class="compare">${money(product.comparePrice)}</span>`:''}`;
+  document.getElementById('stockMeta').innerHTML = stockPill(inv);
+  document.getElementById('skuMeta').textContent = sku || '';
+  document.getElementById('selectedSummary').textContent = Object.keys(selectedOptions).length
+    ? t('selectedSummary') + Object.entries(selectedOptions).map(([k,v]) => `${k}: ${v}`).join(' · ')
+    : '';
+  document.getElementById('addBtn').textContent = t('addToCart');
+  document.getElementById('buyBtn').textContent = t('buyNow');
+  document.getElementById('addBtn').onclick=()=>addToCart(false);
+  document.getElementById('buyBtn').onclick=()=>addToCart(true);
+}
+function addToCart(goCheckout){
+  const variant=resolveVariant(); const price=variant?variant.price:product.price; const sku=variant?variant.sku:product.sku;
+  const variantLabel = Object.keys(selectedOptions).length ? Object.entries(selectedOptions).map(([k,v])=>`${k}: ${v}`).join(' / ') : '';
+  const key=`${product.id}-${variantLabel}`; const cart=getCart(); const existing=cart.find(i=>i.key===key);
+  if(existing) existing.qty += qty; else cart.push({key, productId: product.id, title: product.name, variantLabel, sku, price, qty, image: product.coverImage || ''});
+  saveCart(cart);
+  renderCart();
+  if (goCheckout) {
+    location.href='/checkout';
+  } else {
+    toggleCartDrawer(true);
+  }
+}
+function renderRelated(){
+  const rel = products.filter(p=>p.id!==product.id && p.status==='live').slice(0,4).map(p=>translated(p));
+  document.getElementById('relatedGrid').innerHTML = rel.map(p=>`<a class="related-card" href="/products/${p.slug}"><div class="img">${p.coverImage?`<img src="${p.coverImage}">`:''}</div><h3>${p.name}</h3><p>${p.shortDescription||''}</p><div style="margin-top:10px;font-weight:700">${money(p.price)}</div></a>`).join('');
+}
+function renderReviews(){
+  const relReviews = reviews.filter(r => !r.productSlug || r.productSlug === product.slug).slice(0,3).map(r => localizedReviewData(r));
+  const wrap = document.getElementById('reviewsWrap');
+  if (settings.showReviews === false || !relReviews.length) { if (wrap) wrap.style.display = 'none'; return; }
+  if (wrap) wrap.style.display = 'block';
+  document.getElementById('reviewsTitle').textContent = settings.reviewsHeadline || t('reviewsHeadline');
+  document.getElementById('productReviews').innerHTML = relReviews.map(r => `
+    <div class="related-card">
+      <div style="font-size:15px;letter-spacing:1px">${'★'.repeat(Number(r.rating || 5))}</div>
+      <h3 style="margin-top:10px">${r.title}</h3>
+      <p>${r.body}</p>
+      <div style="margin-top:12px;font-size:12px;color:#7a6c60">${r.name} · ${r.location}</div>
+    </div>
+  `).join('');
+}
+async function init(){
+  let rawProduct;
+  [rawProduct, products, categories, settings, reviews] = await Promise.all([api(`/api/products/slug/${slug}`), api('/api/products?status=live'), api('/api/categories'), api('/api/settings'), api('/api/reviews')]);
+  window.DEFAULT_MARKET_CODE = settings.defaultMarketCode || 'us'; window.DEFAULT_LANGUAGE_CODE = settings.defaultLanguageCode || 'en'; await loadMarkets(); setupSelectors();
+  product = translated(rawProduct);
+  product.options = normalizeFrontendOptions(product.options || []);
+  document.getElementById('announcement').textContent = settings.shippingRule || '';
+  document.title = `${product.name} · Avelune & Co.`;
+  document.getElementById('productKicker').textContent = t('productDetails') || 'Product details';
+  document.getElementById('feedbackBadge').textContent = t('customerFeedback');
+  document.getElementById('relatedBadge').textContent = t('youMayAlsoLike') || 'You may also like';
+  document.getElementById('relatedHeading').textContent = t('relatedProducts') || 'Related products';
+  const faqFooterLink = document.getElementById('faqFooterLink'); if (faqFooterLink) faqFooterLink.textContent = t('faq'); const tofl = document.getElementById('trackOrderFooterLink'); if (tofl) tofl.textContent = t('trackOrder');
+  document.getElementById('categoryBadge').textContent = categoryName(product.categoryId);
+  document.getElementById('productName').textContent = product.name;
+  document.getElementById('ratingMeta').textContent = `★ ${product.rating || 4.8}`;
+  document.getElementById('reviewMeta').textContent = `${product.reviews || 0} ${t('reviews')}`;
+  document.getElementById('productDesc').textContent = product.longDescription || product.shortDescription || '';
+  renderDetailBlocks(product);
+  document.getElementById('trustLine1').textContent = settings.trustLine1 || 'Secure checkout';
+  document.getElementById('trustLine2').textContent = settings.trustLine2 || 'Fast order support';
+  document.getElementById('trustLine3').textContent = settings.trustLine3 || 'Tracked delivery';
+  document.getElementById('addBtn').textContent = t('addToCart');
+  document.getElementById('buyBtn').textContent = t('buyNow');
+  document.getElementById('cartButtonLabel').textContent = t('cart');
+  const trackOrderHeaderBtn = document.getElementById('trackOrderHeaderBtn'); if (trackOrderHeaderBtn) trackOrderHeaderBtn.textContent = t('trackOrder');
+  document.getElementById('orderSummaryTitle').textContent = t('orderSummary');
+  document.getElementById('reviewBeforeCheckoutText').textContent = t('reviewBeforeCheckout');
+  document.getElementById('subtotalLabel').textContent = t('subtotal');
+  document.getElementById('shippingLabel').textContent = t('shipping');
+  document.getElementById('totalLabel').textContent = t('total');
+  document.getElementById('continueToPaymentBtn').textContent = t('continueToPayment');
+  const backBtnLabel = document.getElementById('backToStoreBtnLabel'); if (backBtnLabel) backBtnLabel.textContent = t('backToStore');
+  const continueShoppingBtn = document.getElementById('continueShoppingBtn');
+  if (continueShoppingBtn) continueShoppingBtn.textContent = 'Continue shopping';
+  const shippingThresholdNote = document.getElementById('shippingThresholdNote');
+  if (shippingThresholdNote) shippingThresholdNote.textContent = `Free shipping on orders of ${moneyByMarket(getFreeShippingThreshold())} or more. Orders under ${moneyByMarket(getFreeShippingThreshold())} are charged a flat ${moneyByMarket(getFlatShippingRate())} shipping fee.`;
+  selectedOptions = {};
+  (product.options||[]).forEach(o=>{ if(o.values?.length) selectedOptions[o.name]=o.values[0];});
+  renderImages(); renderOptions(); updateInfo(); renderRelated(); renderReviews(); renderCart();
+}
+init().catch(()=>{document.body.innerHTML=`<div style="padding:40px;font-family:Arial">${t('loadingProductError') || 'Product not found.'}</div>`})
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69dcdbb79ef2731c3237aa99/1jm3bkh9d';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>

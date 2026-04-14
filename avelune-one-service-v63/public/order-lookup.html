@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order lookup · Avelune & Co.</title>
+<style>
+:root{--bg:#f6f2eb;--card:#fffdf9;--line:#e8dfd4;--text:#1f1a16;--muted:#70675d;--dark:#181410;--soft-2:#faf6f0;--shadow:0 10px 26px rgba(41,31,20,.06);--radius:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#faf7f2 0%, var(--bg) 100%);color:var(--text);line-height:1.6}
+.container{width:min(1040px,92%);margin:0 auto;padding:24px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;display:block}.brand-logo{width:42px;height:42px;display:block}
+.brand-meta small{display:block;font-size:10px;letter-spacing:2px;color:#8d8276;text-transform:uppercase;margin-bottom:3px}
+.brand-meta strong{display:block;font-size:27px;letter-spacing:-.5px}
+.select-row{display:flex;gap:10px;flex-wrap:wrap}
+.select-row select{min-width:140px;height:42px;border-radius:999px;border:1px solid var(--line);padding:0 14px;background:#fff}
+.page{padding:24px}
+h1{font-size:38px;letter-spacing:-.8px;margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px}
+input{width:100%;height:46px;border:1px solid var(--line);border-radius:14px;background:var(--soft-2);padding:0 14px}
+.btn{min-height:46px;padding:0 18px;border:none;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-light{background:#fff;color:#1f1a16;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.box{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--soft-2)}
+.timeline{display:grid;gap:10px}
+.step{padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.step.active{border-color:#1f1a16}
+.step small{display:block;color:var(--muted);margin-top:4px}
+.items{display:grid;gap:10px;margin-top:16px}
+.item{padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;justify-content:space-between;gap:12px}
+.notice{margin-top:16px;padding:14px;border-radius:16px;background:#fff7ec;border:1px solid #edd9bc;color:#6d5634}
+.hidden{display:none}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .page{padding:18px}
+  h1{font-size:32px}
+  .item{align-items:flex-start}
+  .select-row{width:100%}
+  .select-row select{flex:1 1 0;min-width:0}
+}
+
+#languageSelect{display:none!important}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <img class="brand-mark brand-logo" src="/logo.svg" alt="Avelune logo">
+      <div class="brand-meta">
+        <small id="lookupKicker">Order</small>
+        <strong><a href="/">Avelune & Co.</a></strong>
+      </div>
+    </div>
+    <div class="select-row">
+      <select id="marketSelect" onchange="handleMarketChange(this.value)"></select>
+      <select id="languageSelect" onchange="handleLanguageChange(this.value)"></select><span style="display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:999px;border:1px solid #e8dfd4;background:#fff;color:#6f655c;font-size:13px">EN</span>
+    </div>
+  </div>
+
+  <div class="card page">
+    <a class="btn btn-light" id="backBtn" href="/" style="margin-bottom:16px">Back to store</a>
+    <h1 id="titleText">Order lookup</h1>
+    <p class="lead" id="leadText">Enter your order number and the email used at checkout to view the latest order details.</p>
+
+    <div class="form-grid">
+      <input id="orderNoInput" placeholder="Order number">
+      <input id="emailInput" placeholder="Email">
+      <button class="btn btn-dark" id="searchBtn" onclick="lookupOrder()">Search order</button>
+    </div>
+
+    <div id="notFoundBox" class="notice hidden"></div>
+
+    <div id="resultWrap" class="hidden">
+      <div class="grid">
+        <div class="box" id="summaryBox"></div>
+        <div class="box">
+          <strong id="statusHeading">Current status</strong>
+          <div class="timeline" id="statusTimeline" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="box" id="shippingBox"></div>
+        <div class="box" id="supportBox"></div>
+      </div>
+
+      <div class="items" id="itemsBox"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/market-config.js"></script>
+<script>
+let settings = {};
+let currentOrder = null;
+
+function setupSelectors(){
+  const marketSelect = document.getElementById('marketSelect');
+  marketSelect.innerHTML = MARKETS.filter(m => m.active !== false).map(m => `<option value="${m.code}">${m.name} · ${m.currency}</option>`).join('');
+  marketSelect.value = getCurrentMarket().code;
+  syncLanguageSelect();
+}
+function syncLanguageSelect(){
+  const market = getCurrentMarket();
+  const languageSelect = document.getElementById('languageSelect');
+  languageSelect.innerHTML = market.languages.map(l => `<option value="${l}">${l.toUpperCase()}</option>`).join('');
+  languageSelect.value = getCurrentLanguage();
+}
+function handleMarketChange(code){ setCurrentMarket(code); syncLanguageSelect(); renderStatic(); if (currentOrder) renderOrder(currentOrder); }
+function handleLanguageChange(lang){ setCurrentLanguage(lang); renderStatic(); if (currentOrder) renderOrder(currentOrder); }
+
+function renderStatic(){
+  document.getElementById('lookupKicker').textContent = t('orderLookup');
+  document.getElementById('backBtn').textContent = t('backToStore');
+  document.getElementById('titleText').textContent = t('orderLookup');
+  document.getElementById('leadText').textContent = `${t('orderLookup')}: ${t('orderNumber')} + ${t('email')}`;
+  document.getElementById('orderNoInput').placeholder = t('orderNumber');
+  document.getElementById('emailInput').placeholder = t('email');
+  document.getElementById('searchBtn').textContent = t('searchOrder');
+  document.getElementById('statusHeading').textContent = t('currentStatus');
+  if (!currentOrder) {
+    document.getElementById('notFoundBox').classList.add('hidden');
+  }
+}
+
+function statusSteps(order){
+  const fulfillment = order.fulfillmentStatus || '';
+  const payment = order.paymentStatus || '';
+  return [
+    { key: 'payment', title: `${t('paymentStatusLabel')}: ${payment}`, active: true, note: payment === '已支付' ? 'Payment confirmed.' : 'Awaiting payment confirmation.' },
+    { key: 'processing', title: `${t('fulfillmentStatusLabel')}: ${fulfillment}`, active: ['待发货','已打包','已发货','已完成'].includes(fulfillment), note: order.statusNote || settings.supportResponseTime || t('supportResponse') },
+    { key: 'shipment', title: `${t('trackingNumber')}: ${order.trackingNumber || '—'}`, active: ['已发货','已完成'].includes(fulfillment), note: `${t('carrier')}: ${order.carrier || '—'}` },
+  ];
+}
+
+function renderOrder(order){
+  currentOrder = order;
+  document.getElementById('resultWrap').classList.remove('hidden');
+  document.getElementById('notFoundBox').classList.add('hidden');
+  document.getElementById('summaryBox').innerHTML = `
+    <strong>${t('orderNumber')}:</strong> ${order.orderNo}<br>
+    <strong>${t('marketLabel')}:</strong> ${order.country || '—'}<br>
+    <strong>${t('firstName')} / ${t('lastName')}:</strong> ${[order.firstName || '', order.lastName || ''].filter(Boolean).join(' ') || order.customerName || '—'}<br>
+    <strong>${t('email')}:</strong> ${order.email || '—'}<br>
+    <strong>${t('companyOptional')}:</strong> ${order.company || '—'}<br>
+    <strong>${t('total')}:</strong> ${order.currency || ''} ${Number(order.totalAmount || 0).toFixed(2)}<br>
+    <strong>${t('address1')}:</strong> ${order.addressLine1 || ''}${order.addressLine2 ? ', ' + order.addressLine2 : ''}, ${order.city || ''}, ${order.state || ''} ${order.zipCode || ''}
+  `;
+
+  document.getElementById('statusTimeline').innerHTML = statusSteps(order).map(step => `
+    <div class="step ${step.active ? 'active' : ''}">
+      <div><strong>${step.title}</strong></div>
+      <small>${step.note}</small>
+    </div>
+  `).join('');
+
+  document.getElementById('shippingBox').innerHTML = `
+    <strong>${t('shippingNoteTitle')}</strong><br><br>
+    ${(order.statusNote || settings.deliveryNote || 'Transit usually takes 20–35 business days depending on destination, customs clearance, and local carrier conditions.')}<br><br>
+    <strong>${t('carrier')}:</strong> ${order.carrier || '—'}<br>
+    <strong>${t('trackingNumber')}:</strong> ${order.trackingNumber || '—'}
+  `;
+
+  document.getElementById('supportBox').innerHTML = `
+    <strong>${t('contactSupport')}</strong><br><br>
+    ${settings.supportEmail || 'support@avelune.co'}<br>
+    ${(settings.supportPhone || '').trim() || ''}
+    ${((settings.supportPhone || '').trim() ? '<br>' : '')}${settings.supportResponseTime || t('supportResponse')}<br><br>
+    For shipping support, address updates, or return questions, contact us and include your order number whenever possible.
+  `;
+
+  document.getElementById('itemsBox').innerHTML = (order.items || []).map(item => `
+    <div class="item">
+      <div>
+        <div style="font-weight:700">${item.title}</div>
+        ${item.variantLabel ? `<div style="font-size:13px;color:#70675d;margin-top:4px">${item.variantLabel}</div>` : ''}
+        <div style="font-size:13px;color:#70675d;margin-top:4px">SKU: ${item.sku || '—'} · Qty ${item.quantity}</div>
+      </div>
+      <div style="font-weight:700">${order.currency || ''} ${Number((item.price || 0) * (item.quantity || 0)).toFixed(2)}</div>
+    </div>
+  `).join('');
+}
+
+async function lookupOrder(){
+  const orderNo = document.getElementById('orderNoInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+  if (!orderNo || !email) return;
+  try {
+    const res = await fetch(`/api/orders/lookup?orderNo=${encodeURIComponent(orderNo)}&email=${encodeURIComponent(email)}`);
+    if (!res.ok) throw new Error('not found');
+    const order = await res.json();
+    renderOrder(order);
+  } catch (e) {
+    document.getElementById('resultWrap').classList.add('hidden');
+    document.getElementById('notFoundBox').classList.remove('hidden');
+    document.getElementById('notFoundBox').textContent = t('notFoundOrder');
+  }
+}
+
+(async function init(){
+  settings = await fetch('/api/settings').then(r => r.json());
+  window.DEFAULT_MARKET_CODE = settings.defaultMarketCode || 'us';
+  window.DEFAULT_LANGUAGE_CODE = settings.defaultLanguageCode || 'en';
+  await loadMarkets();
+  setupSelectors();
+  renderStatic();
+  const params = new URLSearchParams(window.location.search);
+  let orderNo = params.get('orderNo') || '';
+  let email = params.get('email') || '';
+  if (!orderNo || !email) {
+    const recent = JSON.parse(localStorage.getItem('avelune_last_order') || 'null');
+    if (recent) {
+      orderNo = orderNo || recent.orderNo || '';
+      email = email || recent.email || '';
+    }
+  }
+  if (orderNo) document.getElementById('orderNoInput').value = orderNo;
+  if (email) document.getElementById('emailInput').value = email;
+  if (orderNo && email) lookupOrder();
+})();
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69dcdbb79ef2731c3237aa99/1jm3bkh9d';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>

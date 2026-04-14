@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "nameEn": "Beauty & Personal Care",
+    "nameZh": "美妆个护",
+    "slug": "beauty-personal-care",
+    "active": true
+  },
+  {
+    "id": 2,
+    "nameEn": "Home & Kitchen",
+    "nameZh": "家居厨房",
+    "slug": "home-kitchen",
+    "active": true
+  },
+  {
+    "id": 3,
+    "nameEn": "Tech & Audio",
+    "nameZh": "科技音频",
+    "slug": "tech-audio",
+    "active": true
+  },
+  {
+    "id": 4,
+    "nameEn": "Clothing",
+    "nameZh": "服装",
+    "slug": "clothing",
+    "active": true
+  },
+  {
+    "id": 5,
+    "nameEn": "Shoes",
+    "nameZh": "鞋子",
+    "slug": "shoes",
+    "active": true
+  }
+]

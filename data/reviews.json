@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Ashley M.",
+    "rating": 5,
+    "title": "Beautiful quality and fast delivery",
+    "body": "The product looked even better in person and the checkout process felt clean and easy.",
+    "location": "California",
+    "productSlug": ""
+  },
+  {
+    "id": 2,
+    "name": "Rachel T.",
+    "rating": 5,
+    "title": "Exactly what I hoped for",
+    "body": "The packaging felt premium and the product details made it easy to choose the right option.",
+    "location": "Texas",
+    "productSlug": ""
+  },
+  {
+    "id": 3,
+    "name": "Lauren B.",
+    "rating": 5,
+    "title": "Would order again",
+    "body": "Simple shopping flow, clear order summary, and the item matched the photos really well.",
+    "location": "Florida",
+    "productSlug": ""
+  }
+]

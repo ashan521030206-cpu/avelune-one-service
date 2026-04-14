@@ -1,0 +1,259 @@
+[
+  {
+    "id": 1,
+    "name": "Velvet Cloud Body Wash",
+    "categoryId": 1,
+    "price": 28,
+    "comparePrice": 36,
+    "inventory": 42,
+    "status": "live",
+    "sku": "AVL-BEA-001",
+    "rating": 4.9,
+    "reviews": 124,
+    "shortDescription": "A soft-foam body wash with a clean finish and a light, comforting scent.",
+    "longDescription": "Designed for an easy everyday routine, this body wash creates a rich foam that leaves skin feeling clean, smooth, and comfortable. The presentation feels elevated without being overdone, making it a strong hero product for a modern lifestyle storefront.",
+    "features": [
+      "Soft, comforting daily-use formula",
+      "Clean premium presentation",
+      "Easy giftable option"
+    ],
+    "coverImage": "",
+    "gallery": [],
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "250ml",
+          "500ml"
+        ]
+      },
+      {
+        "name": "Color",
+        "values": [
+          "Sand",
+          "Stone"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": 1,
+        "sku": "AVL-BEA-001-250ML-SAND",
+        "price": 28,
+        "inventory": 42,
+        "optionValues": {
+          "Size": "250ml",
+          "Color": "Sand"
+        }
+      },
+      {
+        "id": 2,
+        "sku": "AVL-BEA-001-250ML-STONE",
+        "price": 28,
+        "inventory": 42,
+        "optionValues": {
+          "Size": "250ml",
+          "Color": "Stone"
+        }
+      },
+      {
+        "id": 3,
+        "sku": "AVL-BEA-001-500ML-SAND",
+        "price": 28,
+        "inventory": 42,
+        "optionValues": {
+          "Size": "500ml",
+          "Color": "Sand"
+        }
+      },
+      {
+        "id": 4,
+        "sku": "AVL-BEA-001-500ML-STONE",
+        "price": 28,
+        "inventory": 42,
+        "optionValues": {
+          "Size": "500ml",
+          "Color": "Stone"
+        }
+      }
+    ],
+    "templateId": "beauty",
+    "customFields": {},
+    "imageSlots": {
+      "main": "",
+      "texture": "",
+      "usage1": "",
+      "usage2": "",
+      "detail1": "",
+      "detail2": "",
+      "packaging": ""
+    },
+    "slug": "velvet-cloud-body-wash",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "name": "Luna Ceramic Soap Tray",
+    "categoryId": 2,
+    "price": 22,
+    "comparePrice": 0,
+    "inventory": 29,
+    "status": "live",
+    "sku": "AVL-HOM-001",
+    "rating": 4.8,
+    "reviews": 91,
+    "shortDescription": "A compact ceramic tray that adds a cleaner, more refined touch to the sink or countertop.",
+    "longDescription": "This minimal tray is designed to bring a calm, polished look to everyday spaces. It works well in the kitchen or bath, pairs easily with neutral interiors, and photographs beautifully for a product-led storefront.",
+    "features": [
+      "Minimal countertop styling",
+      "Easy to pair with other home pieces",
+      "Simple, polished everyday utility"
+    ],
+    "coverImage": "",
+    "gallery": [],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "White",
+          "Black",
+          "Sand"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": 1,
+        "sku": "AVL-HOM-001-WHITE",
+        "price": 22,
+        "inventory": 29,
+        "optionValues": {
+          "Color": "White"
+        }
+      },
+      {
+        "id": 2,
+        "sku": "AVL-HOM-001-BLACK",
+        "price": 22,
+        "inventory": 29,
+        "optionValues": {
+          "Color": "Black"
+        }
+      },
+      {
+        "id": 3,
+        "sku": "AVL-HOM-001-SAND",
+        "price": 22,
+        "inventory": 29,
+        "optionValues": {
+          "Color": "Sand"
+        }
+      }
+    ],
+    "templateId": "home",
+    "customFields": {},
+    "imageSlots": {
+      "main": "",
+      "scene1": "",
+      "scene2": "",
+      "detail1": "",
+      "detail2": "",
+      "sizechart": "",
+      "packaging": ""
+    },
+    "slug": "luna-ceramic-soap-tray",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "name": "Echo Mini Wireless Earbuds",
+    "categoryId": 3,
+    "price": 79,
+    "comparePrice": 99,
+    "inventory": 25,
+    "status": "draft",
+    "sku": "AVL-TEC-001",
+    "rating": 4.8,
+    "reviews": 168,
+    "shortDescription": "Lightweight everyday earbuds with a clean fit, clear sound, and a compact charging case.",
+    "longDescription": "Built for an easy everyday setup, these earbuds are designed to feel simple, modern, and ready to go. The product page works best with clean visuals, clear options, and concise feature copy that helps the shopper decide quickly.",
+    "features": [
+      "Clean, compact everyday design",
+      "Good gift-ready tech item",
+      "Easy option-based purchase flow"
+    ],
+    "coverImage": "",
+    "gallery": [],
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Silver",
+          "Black"
+        ]
+      },
+      {
+        "name": "Bundle",
+        "values": [
+          "Standard",
+          "With Case"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": 1,
+        "sku": "AVL-TEC-001-SILVER-STANDA",
+        "price": 79,
+        "inventory": 25,
+        "optionValues": {
+          "Color": "Silver",
+          "Bundle": "Standard"
+        }
+      },
+      {
+        "id": 2,
+        "sku": "AVL-TEC-001-SILVER-WITHCA",
+        "price": 79,
+        "inventory": 25,
+        "optionValues": {
+          "Color": "Silver",
+          "Bundle": "With Case"
+        }
+      },
+      {
+        "id": 3,
+        "sku": "AVL-TEC-001-BLACK-STANDA",
+        "price": 79,
+        "inventory": 25,
+        "optionValues": {
+          "Color": "Black",
+          "Bundle": "Standard"
+        }
+      },
+      {
+        "id": 4,
+        "sku": "AVL-TEC-001-BLACK-WITHCA",
+        "price": 79,
+        "inventory": 25,
+        "optionValues": {
+          "Color": "Black",
+          "Bundle": "With Case"
+        }
+      }
+    ],
+    "templateId": "tech",
+    "customFields": {},
+    "imageSlots": {
+      "main": "",
+      "scene1": "",
+      "scene2": "",
+      "detail1": "",
+      "detail2": "",
+      "specsheet": "",
+      "packaging": ""
+    },
+    "slug": "echo-mini-wireless-earbuds",
+    "featured": true
+  }
+]

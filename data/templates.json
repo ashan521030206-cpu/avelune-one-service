@@ -1,0 +1,518 @@
+[
+  {
+    "id": "apparel",
+    "nameZh": "服装模板",
+    "nameEn": "Apparel",
+    "optionGroups": [
+      {
+        "key": "Color",
+        "labelZh": "颜色",
+        "labelEn": "Color",
+        "placeholder": "Black, White, Beige"
+      },
+      {
+        "key": "Size",
+        "labelZh": "尺码",
+        "labelEn": "Size",
+        "placeholder": "S, M, L, XL"
+      },
+      {
+        "key": "Style",
+        "labelZh": "款式",
+        "labelEn": "Style",
+        "placeholder": "Regular, Oversized"
+      }
+    ],
+    "fieldGroups": [
+      {
+        "key": "material",
+        "labelZh": "材质",
+        "labelEn": "Material",
+        "placeholder": "Cotton / Polyester"
+      },
+      {
+        "key": "fit",
+        "labelZh": "版型",
+        "labelEn": "Fit",
+        "placeholder": "Relaxed fit"
+      },
+      {
+        "key": "sizeGuide",
+        "labelZh": "尺码说明",
+        "labelEn": "Size Guide",
+        "placeholder": "Model is 175cm and wears size M"
+      },
+      {
+        "key": "care",
+        "labelZh": "洗护说明",
+        "labelEn": "Care Instructions",
+        "placeholder": "Machine wash cold"
+      }
+    ],
+    "imageSlots": [
+      {
+        "key": "main",
+        "labelZh": "主图（前台首图）",
+        "labelEn": "Main image"
+      },
+      {
+        "key": "front",
+        "labelZh": "正面图（详情缩略图）",
+        "labelEn": "Front view"
+      },
+      {
+        "key": "back",
+        "labelZh": "背面图（详情缩略图）",
+        "labelEn": "Back view"
+      },
+      {
+        "key": "detail1",
+        "labelZh": "细节图 1",
+        "labelEn": "Detail 1"
+      },
+      {
+        "key": "detail2",
+        "labelZh": "细节图 2",
+        "labelEn": "Detail 2"
+      },
+      {
+        "key": "sizechart",
+        "labelZh": "尺码表 / 参数图",
+        "labelEn": "Size chart"
+      },
+      {
+        "key": "packaging",
+        "labelZh": "包装图",
+        "labelEn": "Packaging"
+      }
+    ]
+  },
+  {
+    "id": "beauty",
+    "nameZh": "美妆模板",
+    "nameEn": "Beauty",
+    "optionGroups": [
+      {
+        "key": "Size",
+        "labelZh": "容量",
+        "labelEn": "Size",
+        "placeholder": "30ml, 50ml, 100ml"
+      },
+      {
+        "key": "Scent",
+        "labelZh": "香型",
+        "labelEn": "Scent",
+        "placeholder": "Original, Rose, Citrus"
+      },
+      {
+        "key": "Bundle",
+        "labelZh": "套装",
+        "labelEn": "Bundle",
+        "placeholder": "Single, Duo, Gift Set"
+      }
+    ],
+    "fieldGroups": [
+      {
+        "key": "ingredients",
+        "labelZh": "成分",
+        "labelEn": "Ingredients",
+        "placeholder": "Water, Glycerin, ..."
+      },
+      {
+        "key": "usage",
+        "labelZh": "使用方式",
+        "labelEn": "How to use",
+        "placeholder": "Apply to damp skin and rinse"
+      },
+      {
+        "key": "caution",
+        "labelZh": "注意事项",
+        "labelEn": "Caution",
+        "placeholder": "For external use only"
+      },
+      {
+        "key": "skinType",
+        "labelZh": "适用肤质",
+        "labelEn": "Skin type",
+        "placeholder": "All skin types"
+      }
+    ],
+    "imageSlots": [
+      {
+        "key": "main",
+        "labelZh": "主图（前台首图）",
+        "labelEn": "Main image"
+      },
+      {
+        "key": "texture",
+        "labelZh": "质地图",
+        "labelEn": "Texture"
+      },
+      {
+        "key": "usage1",
+        "labelZh": "使用图 1",
+        "labelEn": "Usage 1"
+      },
+      {
+        "key": "usage2",
+        "labelZh": "使用图 2",
+        "labelEn": "Usage 2"
+      },
+      {
+        "key": "detail1",
+        "labelZh": "细节图 1",
+        "labelEn": "Detail 1"
+      },
+      {
+        "key": "detail2",
+        "labelZh": "细节图 2",
+        "labelEn": "Detail 2"
+      },
+      {
+        "key": "packaging",
+        "labelZh": "包装图",
+        "labelEn": "Packaging"
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "nameZh": "家居模板",
+    "nameEn": "Home",
+    "optionGroups": [
+      {
+        "key": "Color",
+        "labelZh": "颜色",
+        "labelEn": "Color",
+        "placeholder": "White, Black, Sand"
+      },
+      {
+        "key": "Size",
+        "labelZh": "尺寸",
+        "labelEn": "Size",
+        "placeholder": "Small, Medium, Large"
+      },
+      {
+        "key": "Material",
+        "labelZh": "材质",
+        "labelEn": "Material",
+        "placeholder": "Ceramic, Glass, Wood"
+      }
+    ],
+    "fieldGroups": [
+      {
+        "key": "dimensions",
+        "labelZh": "尺寸说明",
+        "labelEn": "Dimensions",
+        "placeholder": "15 x 10 x 3 cm"
+      },
+      {
+        "key": "materialDetail",
+        "labelZh": "材质说明",
+        "labelEn": "Material details",
+        "placeholder": "Glazed ceramic"
+      },
+      {
+        "key": "care",
+        "labelZh": "护理说明",
+        "labelEn": "Care instructions",
+        "placeholder": "Wipe clean with soft cloth"
+      },
+      {
+        "key": "packageIncludes",
+        "labelZh": "包装内容",
+        "labelEn": "Package includes",
+        "placeholder": "1 x tray"
+      }
+    ],
+    "imageSlots": [
+      {
+        "key": "main",
+        "labelZh": "主图（前台首图）",
+        "labelEn": "Main image"
+      },
+      {
+        "key": "scene1",
+        "labelZh": "场景图 1",
+        "labelEn": "Scene 1"
+      },
+      {
+        "key": "scene2",
+        "labelZh": "场景图 2",
+        "labelEn": "Scene 2"
+      },
+      {
+        "key": "detail1",
+        "labelZh": "细节图 1",
+        "labelEn": "Detail 1"
+      },
+      {
+        "key": "detail2",
+        "labelZh": "细节图 2",
+        "labelEn": "Detail 2"
+      },
+      {
+        "key": "sizechart",
+        "labelZh": "尺寸 / 参数图",
+        "labelEn": "Size / specs"
+      },
+      {
+        "key": "packaging",
+        "labelZh": "包装图",
+        "labelEn": "Packaging"
+      }
+    ]
+  },
+  {
+    "id": "tech",
+    "nameZh": "数码模板",
+    "nameEn": "Tech",
+    "optionGroups": [
+      {
+        "key": "Color",
+        "labelZh": "颜色",
+        "labelEn": "Color",
+        "placeholder": "Silver, Black"
+      },
+      {
+        "key": "Model",
+        "labelZh": "型号",
+        "labelEn": "Model",
+        "placeholder": "Standard, Pro"
+      },
+      {
+        "key": "Bundle",
+        "labelZh": "套餐",
+        "labelEn": "Bundle",
+        "placeholder": "Standard, With Case"
+      }
+    ],
+    "fieldGroups": [
+      {
+        "key": "specs",
+        "labelZh": "参数说明",
+        "labelEn": "Specs",
+        "placeholder": "Bluetooth 5.3 / 20h battery"
+      },
+      {
+        "key": "warranty",
+        "labelZh": "保修信息",
+        "labelEn": "Warranty",
+        "placeholder": "12 months limited warranty"
+      },
+      {
+        "key": "compatibility",
+        "labelZh": "适配信息",
+        "labelEn": "Compatibility",
+        "placeholder": "iOS / Android / USB-C"
+      },
+      {
+        "key": "packageIncludes",
+        "labelZh": "包装内容",
+        "labelEn": "Package includes",
+        "placeholder": "Earbuds, cable, case"
+      }
+    ],
+    "imageSlots": [
+      {
+        "key": "main",
+        "labelZh": "主图（前台首图）",
+        "labelEn": "Main image"
+      },
+      {
+        "key": "scene1",
+        "labelZh": "场景图 1",
+        "labelEn": "Scene 1"
+      },
+      {
+        "key": "scene2",
+        "labelZh": "场景图 2",
+        "labelEn": "Scene 2"
+      },
+      {
+        "key": "detail1",
+        "labelZh": "细节图 1",
+        "labelEn": "Detail 1"
+      },
+      {
+        "key": "detail2",
+        "labelZh": "细节图 2",
+        "labelEn": "Detail 2"
+      },
+      {
+        "key": "specsheet",
+        "labelZh": "参数图",
+        "labelEn": "Specs image"
+      },
+      {
+        "key": "packaging",
+        "labelZh": "包装图",
+        "labelEn": "Packaging"
+      }
+    ]
+  },
+  {
+    "id": "generic",
+    "nameZh": "通用模板",
+    "nameEn": "Generic",
+    "optionGroups": [
+      {
+        "key": "Option 1",
+        "labelZh": "选项 1",
+        "labelEn": "Option 1",
+        "placeholder": "Value A, Value B"
+      },
+      {
+        "key": "Option 2",
+        "labelZh": "选项 2",
+        "labelEn": "Option 2",
+        "placeholder": "Value A, Value B"
+      },
+      {
+        "key": "Option 3",
+        "labelZh": "选项 3",
+        "labelEn": "Option 3",
+        "placeholder": "Value A, Value B"
+      }
+    ],
+    "fieldGroups": [
+      {
+        "key": "detail1",
+        "labelZh": "补充说明 1",
+        "labelEn": "Extra detail 1",
+        "placeholder": "Write one extra detail"
+      },
+      {
+        "key": "detail2",
+        "labelZh": "补充说明 2",
+        "labelEn": "Extra detail 2",
+        "placeholder": "Write one extra detail"
+      },
+      {
+        "key": "detail3",
+        "labelZh": "补充说明 3",
+        "labelEn": "Extra detail 3",
+        "placeholder": "Write one extra detail"
+      },
+      {
+        "key": "detail4",
+        "labelZh": "补充说明 4",
+        "labelEn": "Extra detail 4",
+        "placeholder": "Write one extra detail"
+      }
+    ],
+    "imageSlots": [
+      {
+        "key": "main",
+        "labelZh": "主图（前台首图）",
+        "labelEn": "Main image"
+      },
+      {
+        "key": "image2",
+        "labelZh": "图片 2",
+        "labelEn": "Image 2"
+      },
+      {
+        "key": "image3",
+        "labelZh": "图片 3",
+        "labelEn": "Image 3"
+      },
+      {
+        "key": "image4",
+        "labelZh": "图片 4",
+        "labelEn": "Image 4"
+      },
+      {
+        "key": "image5",
+        "labelZh": "图片 5",
+        "labelEn": "Image 5"
+      },
+      {
+        "key": "image6",
+        "labelZh": "图片 6",
+        "labelEn": "Image 6"
+      },
+      {
+        "key": "image7",
+        "labelZh": "图片 7",
+        "labelEn": "Image 7"
+      }
+    ]
+  },
+  {
+    "id": "shoes",
+    "nameEn": "Shoes",
+    "nameZh": "鞋子模板",
+    "optionGroups": [
+      {
+        "labelEn": "Color",
+        "labelZh": "颜色",
+        "placeholder": "Black, White, Grey"
+      },
+      {
+        "labelEn": "Size",
+        "labelZh": "尺码",
+        "placeholder": "36, 37, 38, 39, 40"
+      },
+      {
+        "labelEn": "Style",
+        "labelZh": "款式",
+        "placeholder": "Low-top, High-top, Slip-on"
+      }
+    ],
+    "fieldGroups": [
+      {
+        "key": "upperMaterial",
+        "labelZh": "鞋面材质",
+        "placeholder": "Mesh / Leather / Knit"
+      },
+      {
+        "key": "soleMaterial",
+        "labelZh": "鞋底材质",
+        "placeholder": "Rubber / EVA / TPU"
+      },
+      {
+        "key": "fit",
+        "labelZh": "穿着脚感",
+        "placeholder": "True to size / Narrow fit / Wide fit"
+      },
+      {
+        "key": "sizeGuide",
+        "labelZh": "尺码建议",
+        "placeholder": "例如：平时穿 39 可选 39"
+      },
+      {
+        "key": "care",
+        "labelZh": "护理说明",
+        "placeholder": "Wipe clean with a soft cloth"
+      },
+      {
+        "key": "packageIncludes",
+        "labelZh": "包装内容",
+        "placeholder": "1 pair of shoes / box / accessories"
+      }
+    ],
+    "imageSlots": [
+      {
+        "key": "cover",
+        "labelZh": "主图",
+        "labelEn": "Cover image"
+      },
+      {
+        "key": "angle",
+        "labelZh": "角度图",
+        "labelEn": "Angle image"
+      },
+      {
+        "key": "detail",
+        "labelZh": "细节图",
+        "labelEn": "Detail image"
+      },
+      {
+        "key": "lifestyle",
+        "labelZh": "场景图",
+        "labelEn": "Lifestyle image"
+      }
+    ]
+  }
+]
